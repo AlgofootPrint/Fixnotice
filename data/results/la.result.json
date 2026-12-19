@@ -1,0 +1,749 @@
+{
+ "pack": "ca",
+ "asOf": "2026-12-19",
+ "tenant": {
+  "name": "Rosa Delgado",
+  "address": "1418 Alvarado Terrace, Apt 3, Los Angeles, CA 90006 (fictional)"
+ },
+ "landlord": {
+  "name": "Dale Pruett"
+ },
+ "exhibits": [
+  {
+   "id": "E1",
+   "name": "e1-ceiling-mold.jpg",
+   "sha256": "8bae148ffe1c91b289ffa6e806d73cd24e90ee6380f847153fee397abec2104b",
+   "bytes": 238484,
+   "takenAt": "2026-11-02T21:12",
+   "dateSource": "sample manifest",
+   "kind": "defect"
+  },
+  {
+   "id": "E2",
+   "name": "e2-mold-band.jpg",
+   "sha256": "0ce522d64873d3bdb7d6408fcd0a621f0551c40061edfc35e9ec2d002790cd34",
+   "bytes": 209136,
+   "takenAt": "2026-11-02T21:15",
+   "dateSource": "sample manifest",
+   "kind": "defect"
+  },
+  {
+   "id": "E3",
+   "name": "e3-broken-window.jpg",
+   "sha256": "9a97a346cfa2928a22b9d0b60c625e1b66fb99bcc41b729a3f72a47536c521de",
+   "bytes": 206930,
+   "takenAt": "2026-11-02T21:20",
+   "dateSource": "sample manifest",
+   "kind": "defect"
+  },
+  {
+   "id": "E4",
+   "name": "e4-mouse-droppings.jpg",
+   "sha256": "ac52254d2b0d8d6fc9722695ba07b1eb1ba2e74daa12c3291ec6908c01891d5a",
+   "bytes": 259891,
+   "takenAt": "2026-11-19T22:05",
+   "dateSource": "sample manifest",
+   "kind": "defect"
+  },
+  {
+   "id": "E5",
+   "name": "e5-ceiling-peeling.jpg",
+   "sha256": "98e081924490bfdd8b890502fbf8ef92268172764d486ee4a2076d743066320b",
+   "bytes": 60062,
+   "takenAt": "2026-12-14T07:20",
+   "dateSource": "sample manifest",
+   "kind": "defect"
+  },
+  {
+   "id": "E6",
+   "name": "e6-messages-nov.jpg",
+   "sha256": "5b2d7c5a853ed79dca8106b6ce4510cedf5a9b0edac92738917ffac3600b15bf",
+   "bytes": 76099,
+   "takenAt": "2026-11-20T20:10",
+   "dateSource": "sample manifest",
+   "kind": "message_screenshot"
+  },
+  {
+   "id": "E7",
+   "name": "e7-messages-dec.jpg",
+   "sha256": "4d37dbac4395ac08555ae5336fb786afe653e60c960bac13374a55b9361d6210",
+   "bytes": 41715,
+   "takenAt": "2026-12-15T09:00",
+   "dateSource": "sample manifest",
+   "kind": "message_screenshot"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "fileId": "E1",
+   "condition": "mold",
+   "observed": "Extensive dark brown and black speckled staining covers much of the white ceiling and the upper wall band above the windows, with the heaviest concentration around the ceiling fan and along the wall-ceiling junction.",
+   "where": "ceiling and upper walls",
+   "severity": "severe",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "Extensive dark speckled mold growth and staining is plainly visible across the ceiling and along the upper walls near the ceiling line."
+  },
+  {
+   "id": "F2",
+   "fileId": "E2",
+   "condition": "mold",
+   "observed": "A band of dark black speckled spots runs along the lower edge of a rough beige painted surface just above a white trim or ledge.",
+   "where": "wall near trim/ledge",
+   "severity": "moderate",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "A band of dark black speckled spotting runs along the wall just above the trim/ledge, consistent with mold growth."
+  },
+  {
+   "id": "F3",
+   "fileId": "E3",
+   "condition": "broken_window_or_door",
+   "observed": "A large oval hole is broken through the glass pane of a white-framed window, with long cracks radiating outward across the remaining glass.",
+   "where": "window",
+   "severity": "severe",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "The window pane has a large jagged hole with radiating cracks, clearly showing a broken window."
+  },
+  {
+   "id": "F4",
+   "fileId": "E4",
+   "condition": "pests_rodents",
+   "observed": "Numerous small dark elongated droppings are scattered across the tan carpeted floor and along the base of the wall in the corner.",
+   "where": "carpeted floor in corner",
+   "severity": "moderate",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "Numerous dark, elongated rodent droppings are scattered across the carpeted floor in the corner."
+  },
+  {
+   "id": "F5",
+   "fileId": "E5",
+   "condition": "peeling_paint",
+   "observed": "A large irregular patch of white paint has peeled away across the middle of the surface, exposing beige and brownish underlayers with scattered brown spots.",
+   "where": null,
+   "severity": "moderate",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "A large patch of paint and plaster is flaking and peeling away from the wall, exposing the brownish layer underneath."
+  }
+ ],
+ "messages": [
+  {
+   "id": "M1",
+   "fileId": "E6",
+   "sender": "tenant",
+   "stamp": "Tue, Nov 3, 9:14 AM",
+   "date": "2026-11-03",
+   "dateAgreement": "agreed",
+   "text": "Hi Dale, water is leaking through the ceiling again and black mold is spreading across it. The bedroom window is also cracked through. Can you send someone this week?"
+  },
+  {
+   "id": "M2",
+   "fileId": "E6",
+   "sender": "landlord",
+   "stamp": "Tue, Nov 3, 6:40 PM",
+   "date": "2026-11-03",
+   "dateAgreement": "agreed",
+   "text": "ok I'll have my guy come by next week"
+  },
+  {
+   "id": "M3",
+   "fileId": "E6",
+   "sender": "tenant",
+   "stamp": "Fri, Nov 20, 8:05 AM",
+   "date": "2026-11-20",
+   "dateAgreement": "agreed",
+   "text": "Nobody came. The leak is worse and now there are mouse droppings in the kitchen. Please fix this, my son has asthma."
+  },
+  {
+   "id": "M4",
+   "fileId": "E6",
+   "sender": "landlord",
+   "stamp": "Fri, Nov 20, 7:52 PM",
+   "date": "2026-11-20",
+   "dateAgreement": "agreed",
+   "text": "The mold is from you not opening windows. Not paying for that."
+  },
+  {
+   "id": "M5",
+   "fileId": "E7",
+   "sender": "tenant",
+   "stamp": "Mon, Dec 14, 7:30 AM",
+   "date": "2026-12-14",
+   "dateAgreement": "agreed",
+   "text": "The ceiling above the tub is peeling and coming apart now. It has been six weeks since I told you. When will this be repaired?"
+  },
+  {
+   "id": "M6",
+   "fileId": "E7",
+   "sender": "landlord",
+   "stamp": "Mon, Dec 14, 11:02 AM",
+   "date": "2026-12-14",
+   "dateAgreement": "agreed",
+   "text": "Busy this month. After the holidays."
+  }
+ ],
+ "thread": [
+  {
+   "messageId": "M1",
+   "kind": "notice",
+   "conditions": [
+    "water_leak",
+    "mold",
+    "broken_window_or_door"
+   ],
+   "quote": "water is leaking through the ceiling again and black mold is spreading across it. The bedroom window is also cracked through."
+  },
+  {
+   "messageId": "M2",
+   "kind": "promise",
+   "conditions": [
+    "water_leak",
+    "mold",
+    "broken_window_or_door"
+   ],
+   "quote": "ok I'll have my guy come by next week"
+  },
+  {
+   "messageId": "M3",
+   "kind": "notice",
+   "conditions": [
+    "water_leak",
+    "pests_rodents"
+   ],
+   "quote": "The leak is worse and now there are mouse droppings in the kitchen."
+  },
+  {
+   "messageId": "M4",
+   "kind": "blame",
+   "conditions": [
+    "mold"
+   ],
+   "quote": "The mold is from you not opening windows."
+  },
+  {
+   "messageId": "M4",
+   "kind": "refusal",
+   "conditions": [
+    "mold"
+   ],
+   "quote": "Not paying for that."
+  },
+  {
+   "messageId": "M5",
+   "kind": "notice",
+   "conditions": [
+    "peeling_paint",
+    "structural"
+   ],
+   "quote": "The ceiling above the tub is peeling and coming apart now."
+  },
+  {
+   "messageId": "M6",
+   "kind": "promise",
+   "conditions": [
+    "peeling_paint",
+    "structural"
+   ],
+   "quote": "Busy this month. After the holidays."
+  }
+ ],
+ "firstNotice": {
+  "date": "2026-11-03",
+  "messageId": "M1"
+ },
+ "issues": [
+  {
+   "condition": "mold",
+   "findingIds": [
+    "F1",
+    "F2"
+   ],
+   "exhibits": [
+    "E1",
+    "E2"
+   ],
+   "provisions": [
+    {
+     "id": "ca-hs-damp",
+     "why": "Dark speckled staining across ceiling and walls shows dampness in a habitable room.",
+     "chosenBy": "model"
+    },
+    {
+     "id": "ca-hs-mold",
+     "why": "Visible black and brown mold-like growth covers ceiling and walls, not minor shower mold.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": "2026-11-03"
+  },
+  {
+   "condition": "pests_rodents",
+   "findingIds": [
+    "F4"
+   ],
+   "exhibits": [
+    "E4"
+   ],
+   "provisions": [
+    {
+     "id": "ca-clean",
+     "why": "Droppings along the wall and carpet show rodents in the unit, so it is not free from rodents and vermin.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": "2026-11-20"
+  },
+  {
+   "condition": "broken_window_or_door",
+   "findingIds": [
+    "F3"
+   ],
+   "exhibits": [
+    "E3"
+   ],
+   "provisions": [
+    {
+     "id": "ca-weather",
+     "why": "The window is broken, so it is not an unbroken window providing weather protection.",
+     "chosenBy": "model"
+    },
+    {
+     "id": "ca-hs-waterproofing",
+     "why": "The photos show a broken window, which this provision lists as deteriorated or ineffective waterproofing.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": "2026-11-03"
+  },
+  {
+   "condition": "peeling_paint",
+   "findingIds": [
+    "F5"
+   ],
+   "exhibits": [
+    "E5"
+   ],
+   "provisions": [
+    {
+     "id": "ca-hs-plaster",
+     "why": "The photos show paint peeled away exposing deteriorated, crumbling surface layers, matching deteriorated or loose plaster.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": "2026-12-14"
+  }
+ ],
+ "clocks": [
+  {
+   "id": "ca-reasonable-time",
+   "label": "Reasonable time to repair",
+   "provisionIds": [
+    "ca-30-days",
+    "ca-repair-deduct"
+   ],
+   "start": "2026-11-03",
+   "end": "2026-12-03",
+   "status": "passed",
+   "daysLeft": -16,
+   "plain": "Notice was given on November 3, 2026. The 30th day after notice was December 3, 2026, 16 days ago, so a repair-and-deduct now is presumed to come after a reasonable time."
+  },
+  {
+   "id": "ca-retaliation",
+   "label": "Protection from retaliation",
+   "provisionIds": [
+    "ca-retaliation",
+    "ca-retaliation-notice"
+   ],
+   "start": "2026-11-03",
+   "end": "2027-05-02",
+   "status": "running",
+   "daysLeft": 134,
+   "plain": "For 180 days after your notice of November 3, 2026 (through May 2, 2027, 134 days left), the landlord may not evict you, raise the rent or cut services in retaliation, if you are not behind on rent."
+  },
+  {
+   "id": "ca-no-rent",
+   "label": "Rent cannot be demanded (after an inspection)",
+   "provisionIds": [
+    "ca-no-rent"
+   ],
+   "start": null,
+   "end": null,
+   "status": "waiting",
+   "daysLeft": null,
+   "plain": "Starts only after a housing inspector inspects and notifies the landlord in writing. Ask your city or county code enforcement office for an inspection."
+  }
+ ],
+ "heat": [],
+ "weather": null,
+ "letter": {
+  "subject": "Repair request for 1418 Alvarado Terrace, Apt 3",
+  "paragraphs": [
+   "I am writing to request repairs to my apartment at 1418 Alvarado Terrace, Apt 3. I first reported these problems on November 3, 2026, and I am asking that repairs begin by December 26, 2026. Please reply in writing.",
+   "Mold: On November 3, 2026, I told you that water is leaking through the ceiling again and black mold is spreading across it. Exhibit E1 shows extensive dark brown and black speckled staining across much of the white ceiling and the upper wall band above the windows, heaviest around the ceiling fan and along the wall-ceiling junction. Exhibit E2 shows a band of dark black speckled spots along the lower edge of a rough beige painted surface just above a white trim or ledge. You replied on November 3, 2026 that you would have your guy come by next week. On November 20, 2026, you said the mold is from me not opening windows. Cal. Health & Safety Code § 17920.3(a)(11) covers \"Dampness of habitable rooms.\" Cal. Health & Safety Code § 17920.3(a)(13) covers \"Visible mold growth, as determined by a health officer or a code enforcement officer\".",
+   "Broken window: On November 3, 2026, I also told you the bedroom window is cracked through. Exhibit E3 shows a large oval hole broken through the glass pane of a white-framed window, with long cracks radiating outward across the remaining glass. Cal. Civ. Code § 1941.1(a)(1) requires \"Effective waterproofing and weather protection of roof and exterior walls, including unbroken windows and doors.\" Cal. Health & Safety Code § 17920.3(g)(2) covers \"Deteriorated or ineffective waterproofing of exterior walls, roofs, foundations, or floors, including broken windows or doors.\"",
+   "Mice or rats: On November 20, 2026, I told you the leak is worse and now there are mouse droppings in the kitchen. Exhibit E4 shows numerous small dark elongated droppings scattered across the tan carpeted floor and along the base of the wall in the corner. You replied on November 20, 2026 that you are not paying for that. Cal. Civ. Code § 1941.1(a)(6) requires the premises be \"kept in every part clean, sanitary, and free from all accumulations of debris, filth, rubbish, garbage, rodents, and vermin.\"",
+   "Peeling paint or plaster: On December 14, 2026, I told you the ceiling above the tub is peeling and coming apart now. Exhibit E5 shows a large irregular patch of white paint peeled away across the middle of the surface, exposing beige and brownish underlayers with scattered brown spots. You replied on December 14, 2026 that you are busy this month and will come after the holidays. Cal. Health & Safety Code § 17920.3(g)(1) covers \"Deteriorated, crumbling, or loose plaster.\"",
+   "Please arrange for these repairs to begin by December 26, 2026, and send me a written reply confirming what will be done and when."
+  ],
+  "removed": []
+ },
+ "rejected": [],
+ "warnings": [],
+ "ledger": [
+  {
+   "id": 1,
+   "task": "look",
+   "label": "look E5",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4451,
+   "promptTokens": 988,
+   "completionTokens": 75,
+   "reasoningTokens": 0,
+   "costUsd": 0.000323505,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 2,
+   "task": "look",
+   "label": "look E2",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4869,
+   "promptTokens": 1220,
+   "completionTokens": 74,
+   "reasoningTokens": 0,
+   "costUsd": 0.00040385999999999997,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 3,
+   "task": "look",
+   "label": "look E4",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4862,
+   "promptTokens": 1316,
+   "completionTokens": 76,
+   "reasoningTokens": 0,
+   "costUsd": 0.00044286,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 4,
+   "task": "look",
+   "label": "look E6",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 4864,
+   "promptTokens": 1076,
+   "completionTokens": 192,
+   "reasoningTokens": 0,
+   "costUsd": 0.00052686,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 5,
+   "task": "look",
+   "label": "look E3",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 5200,
+   "promptTokens": 1324,
+   "completionTokens": 73,
+   "reasoningTokens": 0,
+   "costUsd": 0.00044135999999999996,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 6,
+   "task": "look",
+   "label": "look E1",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 5334,
+   "promptTokens": 1316,
+   "completionTokens": 87,
+   "reasoningTokens": 0,
+   "costUsd": 0.00045936,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 7,
+   "task": "look",
+   "label": "look E7",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1737,
+   "promptTokens": 1076,
+   "completionTokens": 99,
+   "reasoningTokens": 0,
+   "costUsd": 0.00038736,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 8,
+   "task": "verify",
+   "label": "second look F5 (E5)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1391,
+   "promptTokens": 594,
+   "completionTokens": 33,
+   "reasoningTokens": 0,
+   "costUsd": 0.000205365,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 9,
+   "task": "verify",
+   "label": "second look F2 (E2)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1496,
+   "promptTokens": 832,
+   "completionTokens": 33,
+   "reasoningTokens": 0,
+   "costUsd": 0.00029241,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 10,
+   "task": "dates",
+   "label": "date stamps E6",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1672,
+   "promptTokens": 602,
+   "completionTokens": 59,
+   "reasoningTokens": 0,
+   "costUsd": 0.000276765,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 11,
+   "task": "verify",
+   "label": "second look F4 (E4)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1803,
+   "promptTokens": 930,
+   "completionTokens": 28,
+   "reasoningTokens": 0,
+   "costUsd": 0.00037090499999999993,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 12,
+   "task": "verify",
+   "label": "second look F3 (E3)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1926,
+   "promptTokens": 934,
+   "completionTokens": 28,
+   "reasoningTokens": 0,
+   "costUsd": 0.000323895,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 13,
+   "task": "dates",
+   "label": "date stamps E7",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1117,
+   "promptTokens": 602,
+   "completionTokens": 35,
+   "reasoningTokens": 0,
+   "costUsd": 0.00024076500000000002,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 14,
+   "task": "verify",
+   "label": "second look F1 (E1)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2704,
+   "promptTokens": 927,
+   "completionTokens": 34,
+   "reasoningTokens": 0,
+   "costUsd": 0.00032953499999999994,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 15,
+   "task": "thread",
+   "label": "thread",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1216,
+   "promptTokens": 643,
+   "completionTokens": 269,
+   "reasoningTokens": 0,
+   "costUsd": 0.0005850899999999999,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 16,
+   "task": "law",
+   "label": "law: broken_window_or_door",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 918,
+   "promptTokens": 426,
+   "completionTokens": 63,
+   "reasoningTokens": 0,
+   "costUsd": 0.00014547,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 17,
+   "task": "law",
+   "label": "law: pests_rodents",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 919,
+   "promptTokens": 314,
+   "completionTokens": 41,
+   "reasoningTokens": 0,
+   "costUsd": 0.0001719,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 18,
+   "task": "law",
+   "label": "law: mold",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 968,
+   "promptTokens": 414,
+   "completionTokens": 63,
+   "reasoningTokens": 0,
+   "costUsd": 0.00023946,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 19,
+   "task": "law",
+   "label": "law: peeling_paint",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 985,
+   "promptTokens": 297,
+   "completionTokens": 37,
+   "reasoningTokens": 0,
+   "costUsd": 0.0001485,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 20,
+   "task": "letter",
+   "label": "letter",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1424,
+   "promptTokens": 1335,
+   "completionTokens": 706,
+   "reasoningTokens": 0,
+   "costUsd": 0.001475835,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  }
+ ],
+ "summary": {
+  "mode": "live",
+  "drill": null,
+  "wallMs": 12650,
+  "calls": 20,
+  "failedCalls": 0,
+  "modelsServed": {
+   "deepseek-v4p1-flash-1214-ultrafast": 20
+  },
+  "recordedLive": null
+ }
+}

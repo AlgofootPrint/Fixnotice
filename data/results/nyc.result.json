@@ -1,0 +1,520 @@
+{
+ "pack": "nyc",
+ "asOf": "2026-12-19",
+ "tenant": {
+  "name": "Andre Coleman",
+  "address": "2150 Grand Concourse, Apt 5C, Bronx, NY 10457 (fictional)"
+ },
+ "landlord": {
+  "name": "Victor Hale"
+ },
+ "exhibits": [
+  {
+   "id": "E1",
+   "name": "e1-bathroom-mold.jpg",
+   "sha256": "2c59cd0744282ba3400baa4ff0de606afc1dc501f4bdea01c60acee2275d0207",
+   "bytes": 98779,
+   "takenAt": "2026-11-28T19:40",
+   "dateSource": "sample manifest",
+   "kind": "defect"
+  },
+  {
+   "id": "E2",
+   "name": "e2-pest-hole.jpg",
+   "sha256": "5bf79953213f59548674d1e13f6da60b52ded1be17c4376483b8c88e39fe84d7",
+   "bytes": 365192,
+   "takenAt": "2026-11-28T19:44",
+   "dateSource": "sample manifest",
+   "kind": "defect"
+  },
+  {
+   "id": "E3",
+   "name": "e3-messages-dec.jpg",
+   "sha256": "a128c660f32d5c7de24aeb60168b3ea03a89614665389eb28859582286ab328b",
+   "bytes": 59534,
+   "takenAt": "2026-12-07T07:05",
+   "dateSource": "sample manifest",
+   "kind": "message_screenshot"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "fileId": "E1",
+   "condition": "mold",
+   "observed": "Dark grey and black staining covers the lower portion of the white wall tiles and the grout line along the floor, heaviest in the corner at the right side of the frame.",
+   "where": "tiled wall near the floor",
+   "severity": "moderate",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "Dark black and grey staining spreads along the bottom of the tiled wall and into the corner near the floor, consistent with mold growth."
+  },
+  {
+   "id": "F2",
+   "fileId": "E2",
+   "condition": "peeling_paint",
+   "observed": "A patch of paint is chipped and peeling away on the upper white surface, exposing a tan and dark layer beneath, with fine cracks radiating from it.",
+   "where": "interior shelf or cabinet surface",
+   "severity": "minor",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "A patch of paint/plaster is chipped and flaking away on the cabinet back panel, exposing the brown substrate beneath."
+  },
+  {
+   "id": "F3",
+   "fileId": "E2",
+   "condition": "pests_insects",
+   "observed": "Numerous small dark specks and several larger dark insect-like bodies are scattered across the white surfaces and along the shelf edge.",
+   "where": "interior shelf or cabinet surface",
+   "severity": "moderate",
+   "confidence": "medium",
+   "agreement": "disputed",
+   "secondLook": "The shelf shows dirt, specks, and a chipped paint patch, but no cockroaches or other insects are discernible."
+  }
+ ],
+ "messages": [
+  {
+   "id": "M1",
+   "fileId": "E3",
+   "sender": "tenant",
+   "stamp": "Tue, Dec 1, 7:48 AM",
+   "date": "2026-12-01",
+   "dateAgreement": "agreed",
+   "text": "Victor, there is no heat again. It's 61 in the apartment this morning and the radiators are cold. Also roaches are coming out of the hole under the sink and the bathroom mold is back."
+  },
+  {
+   "id": "M2",
+   "fileId": "E3",
+   "sender": "landlord",
+   "stamp": "Tue, Dec 1, 12:15 PM",
+   "date": "2026-12-01",
+   "dateAgreement": "agreed",
+   "text": "Boiler guy is coming Thursday."
+  },
+  {
+   "id": "M3",
+   "fileId": "E3",
+   "sender": "tenant",
+   "stamp": "Mon, Dec 7, 6:55 AM",
+   "date": "2026-12-07",
+   "dateAgreement": "agreed",
+   "text": "Still no heat. 59 degrees overnight. My kids are sleeping in their coats."
+  }
+ ],
+ "thread": [
+  {
+   "messageId": "M1",
+   "kind": "notice",
+   "conditions": [
+    "no_heat",
+    "pests_insects",
+    "mold"
+   ],
+   "quote": "there is no heat again. It's 61 in the apartment this morning and the radiators are cold. Also roaches are coming out of the hole under the sink and the bathroom mold is back."
+  },
+  {
+   "messageId": "M2",
+   "kind": "promise",
+   "conditions": [
+    "no_heat"
+   ],
+   "quote": "Boiler guy is coming Thursday."
+  },
+  {
+   "messageId": "M3",
+   "kind": "notice",
+   "conditions": [
+    "no_heat"
+   ],
+   "quote": "Still no heat. 59 degrees overnight. My kids are sleeping in their coats."
+  }
+ ],
+ "firstNotice": {
+  "date": "2026-12-01",
+  "messageId": "M1"
+ },
+ "issues": [
+  {
+   "condition": "mold",
+   "findingIds": [
+    "F1"
+   ],
+   "exhibits": [
+    "E1"
+   ],
+   "provisions": [
+    {
+     "id": "nyc-allergen-def",
+     "why": "The black staining on tiles and grout is visible mold, which counts as an indoor mold hazard under this definition.",
+     "chosenBy": "model"
+    },
+    {
+     "id": "nyc-allergen-duty",
+     "why": "The owner must keep the premises free from indoor allergen hazards, and the photos show mold the owner must address.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": "2026-12-01"
+  },
+  {
+   "condition": "no_heat",
+   "findingIds": [],
+   "exhibits": [],
+   "provisions": [
+    {
+     "id": "nyc-heat-day",
+     "why": "3 logged readings below this minimum (checked in code against the hourly outdoor temperature).",
+     "chosenBy": "code"
+    },
+    {
+     "id": "nyc-heat-night",
+     "why": "3 logged readings below this minimum (checked in code against the hourly outdoor temperature).",
+     "chosenBy": "code"
+    }
+   ],
+   "noticedOn": "2026-12-01",
+   "heatLog": true
+  },
+  {
+   "condition": "peeling_paint",
+   "findingIds": [
+    "F2"
+   ],
+   "exhibits": [
+    "E2"
+   ],
+   "provisions": [
+    {
+     "id": "nyc-paint",
+     "why": "The photos show chipped, peeling paint on a wall or ceiling, which this provision requires be repainted or re-covered.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": null
+  }
+ ],
+ "clocks": [
+  {
+   "id": "nyc-retaliation",
+   "label": "Presumption of retaliation",
+   "provisionIds": [
+    "nyc-retaliation",
+    "nyc-retaliation-year"
+   ],
+   "start": "2026-12-01",
+   "end": "2027-12-01",
+   "status": "running",
+   "daysLeft": 347,
+   "plain": "If the landlord moves to evict you or substantially change your tenancy within one year of your good-faith complaint of December 1, 2026 (through December 1, 2027), the law presumes it is retaliation and the landlord must prove otherwise."
+  }
+ ],
+ "heat": [
+  {
+   "reading": {
+    "at": "2026-12-01T07:40",
+    "indoorF": 61,
+    "outdoorF": 39
+   },
+   "period": "day",
+   "minimumF": 68,
+   "verdict": "below_minimum",
+   "provisionId": "nyc-heat-day",
+   "plain": "Dec 1, 7:40 AM (day): 39°F outside and 61°F inside; the daytime minimum is 68°F when it is below 55°F outside, so it was 7°F short."
+  },
+  {
+   "reading": {
+    "at": "2026-12-01T23:30",
+    "indoorF": 58,
+    "outdoorF": 38.7
+   },
+   "period": "night",
+   "minimumF": 62,
+   "verdict": "below_minimum",
+   "provisionId": "nyc-heat-night",
+   "plain": "Dec 1, 11:30 PM (night): 58°F inside; the minimum from 10 p.m. to 6 a.m. is 62°F, so it was 4°F short."
+  },
+  {
+   "reading": {
+    "at": "2026-12-04T07:10",
+    "indoorF": 60,
+    "outdoorF": 44.1
+   },
+   "period": "day",
+   "minimumF": 68,
+   "verdict": "below_minimum",
+   "provisionId": "nyc-heat-day",
+   "plain": "Dec 4, 7:10 AM (day): 44.1°F outside and 60°F inside; the daytime minimum is 68°F when it is below 55°F outside, so it was 8°F short."
+  },
+  {
+   "reading": {
+    "at": "2026-12-06T23:50",
+    "indoorF": 57,
+    "outdoorF": 52.7
+   },
+   "period": "night",
+   "minimumF": 62,
+   "verdict": "below_minimum",
+   "provisionId": "nyc-heat-night",
+   "plain": "Dec 6, 11:50 PM (night): 57°F inside; the minimum from 10 p.m. to 6 a.m. is 62°F, so it was 5°F short."
+  },
+  {
+   "reading": {
+    "at": "2026-12-07T06:50",
+    "indoorF": 59,
+    "outdoorF": 58.9
+   },
+   "period": "day",
+   "minimumF": null,
+   "verdict": "meets_minimum",
+   "provisionId": "nyc-heat-day",
+   "plain": "Dec 7, 6:50 AM (day): it was 58.9°F outside, at or above 55°F, so the daytime minimum did not apply."
+  },
+  {
+   "reading": {
+    "at": "2026-12-10T14:00",
+    "indoorF": 64,
+    "outdoorF": 49.8
+   },
+   "period": "day",
+   "minimumF": 68,
+   "verdict": "below_minimum",
+   "provisionId": "nyc-heat-day",
+   "plain": "Dec 10, 2:00 PM (day): 49.8°F outside and 64°F inside; the daytime minimum is 68°F when it is below 55°F outside, so it was 4°F short."
+  },
+  {
+   "reading": {
+    "at": "2026-12-14T22:30",
+    "indoorF": 60,
+    "outdoorF": 59.9
+   },
+   "period": "night",
+   "minimumF": 62,
+   "verdict": "below_minimum",
+   "provisionId": "nyc-heat-night",
+   "plain": "Dec 14, 10:30 PM (night): 60°F inside; the minimum from 10 p.m. to 6 a.m. is 62°F, so it was 2°F short."
+  }
+ ],
+ "weather": {
+  "source": "Open-Meteo historical weather (open-meteo.com)",
+  "place": "New York City (city-level point, not your address)"
+ },
+ "letter": {
+  "subject": "Repair request: mold, heat, and peeling paint at 2150 Grand Concourse, Apt 5C",
+  "paragraphs": [
+   "I am writing to request repairs to my apartment at 2150 Grand Concourse, Apt 5C, Bronx, NY 10457. I first reported these conditions on December 1, 2026, and I am asking that repairs begin by December 26, 2026.",
+   "Mold: On December 1, 2026, I reported that the bathroom mold was back. As shown in Exhibit E1, dark grey and black staining covers the lower portion of the white wall tiles and the grout line along the floor, heaviest in the corner at the right side of the frame. Under N.Y.C. Admin. Code § 27-2017.1, an owner of a dwelling shall keep the premises free from pests and other indoor allergen hazards and from any condition conducive to indoor allergen hazards.",
+   "Heat: On December 1, 2026, I reported that there was no heat and that it was 61 degrees in the apartment that morning with cold radiators. You replied that day that the boiler guy was coming Thursday. On December 7, 2026, I reported that there was still no heat and that it was 59 degrees overnight. My heat log shows readings below the required minimums, including 61°F on December 1 at 7:40 AM, 58°F on December 1 at 11:30 PM, 60°F on December 4 at 7:10 AM, 57°F on December 6 at 11:50 PM, 64°F on December 10 at 2:00 PM, and 60°F on December 14 at 10:30 PM. N.Y.C. Admin. Code § 27-2029(a)(1) requires between the hours of six a.m. and ten p.m., a temperature of at least sixty-eight degrees Fahrenheit whenever the outside temperature falls below fifty-five degrees, and N.Y.C. Admin. Code § 27-2029(a)(2) requires between the hours of ten p.m. and six a.m., a temperature of at least sixty-two degrees Fahrenheit.",
+   "Peeling paint: As shown in Exhibit E2, a patch of paint is chipped and peeling away on the upper white surface, exposing a tan and dark layer beneath, with fine cracks radiating from it. N.Y.C. Admin. Code § 27-2013(b)(2) provides: \"Repaint or re-cover the walls and ceilings with wallpaper or other acceptable wall covering every three years\".",
+   "Please arrange for these repairs to begin by December 26, 2026, and send me a written reply confirming what will be done and when."
+  ],
+  "removed": []
+ },
+ "rejected": [
+  {
+   "where": "verify",
+   "claim": "F3: Numerous small dark specks and several larger dark insect-like bodies are scattered across the white surfaces and along the shelf edge.",
+   "reason": "A second, independent look did not confirm it (\"The shelf shows dirt, specks, and a chipped paint patch, but no cockroaches or other insects are discernible.\"). Kept out of the letter until you confirm it."
+  }
+ ],
+ "warnings": [],
+ "ledger": [
+  {
+   "id": 1,
+   "task": "look",
+   "label": "look E3",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2372,
+   "promptTokens": 1074,
+   "completionTokens": 151,
+   "reasoningTokens": 0,
+   "costUsd": 0.00062925,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 2,
+   "task": "look",
+   "label": "look E1",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2426,
+   "promptTokens": 930,
+   "completionTokens": 83,
+   "reasoningTokens": 0,
+   "costUsd": 0.00047325,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 3,
+   "task": "look",
+   "label": "look E2",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2874,
+   "promptTokens": 1314,
+   "completionTokens": 138,
+   "reasoningTokens": 0,
+   "costUsd": 0.000535845,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 4,
+   "task": "verify",
+   "label": "second look F1 (E1)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1122,
+   "promptTokens": 545,
+   "completionTokens": 36,
+   "reasoningTokens": 0,
+   "costUsd": 0.00023926499999999995,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 5,
+   "task": "verify",
+   "label": "second look F2 (E2)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1730,
+   "promptTokens": 931,
+   "completionTokens": 35,
+   "reasoningTokens": 0,
+   "costUsd": 0.00038104499999999994,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 6,
+   "task": "dates",
+   "label": "date stamps E3",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1720,
+   "promptTokens": 602,
+   "completionTokens": 47,
+   "reasoningTokens": 0,
+   "costUsd": 0.000258765,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 7,
+   "task": "verify",
+   "label": "second look F3 (E2)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 2861,
+   "promptTokens": 932,
+   "completionTokens": 35,
+   "reasoningTokens": 0,
+   "costUsd": 0.00038509499999999996,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 8,
+   "task": "thread",
+   "label": "thread",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1282,
+   "promptTokens": 472,
+   "completionTokens": 144,
+   "reasoningTokens": 0,
+   "costUsd": 0.000393,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 9,
+   "task": "law",
+   "label": "law: peeling_paint",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 844,
+   "promptTokens": 258,
+   "completionTokens": 42,
+   "reasoningTokens": 0,
+   "costUsd": 0.00011271,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 10,
+   "task": "law",
+   "label": "law: mold",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1464,
+   "promptTokens": 337,
+   "completionTokens": 76,
+   "reasoningTokens": 0,
+   "costUsd": 0.000228615,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 11,
+   "task": "letter",
+   "label": "letter",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1261,
+   "promptTokens": 1346,
+   "completionTokens": 586,
+   "reasoningTokens": 0,
+   "costUsd": 0.001294815,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  }
+ ],
+ "summary": {
+  "mode": "live",
+  "drill": null,
+  "wallMs": 10735,
+  "calls": 11,
+  "failedCalls": 0,
+  "modelsServed": {
+   "deepseek-v4p1-flash-1214-ultrafast": 11
+  },
+  "recordedLive": null
+ }
+}

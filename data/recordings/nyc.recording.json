@@ -1,0 +1,212 @@
+{
+ "version": 1,
+ "createdAt": "2026-12-19T19:54:07.193Z",
+ "endpoint": "https://api.fireworks.ai/inference/v1",
+ "requestedModel": "auto",
+ "sample": "nyc",
+ "inputSha": "8bde50e621c82e9cfe4d957882baeca90a67ac3b51cdce5741173a28aa2db393",
+ "exchanges": [
+  {
+   "key": "349aa9c6",
+   "task": "look",
+   "label": "look E3",
+   "status": 200,
+   "ms": 2369,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"kind\":\"message_screenshot\",\"findings\":[],\"messages\":[{\"sender\":\"tenant\",\"stamp\":\"Tue, Dec 1, 7:48 AM\",\"text\":\"Victor, there is no heat again. It's 61 in the apartment this morning and the radiators are cold. Also roaches are coming out of the hole under the sink and the bathroom mold is back.\"},{\"sender\":\"landlord\",\"stamp\":\"Tue, Dec 1, 12:15 PM\",\"text\":\"Boiler guy is coming Thursday.\"},{\"sender\":\"tenant\",\"stamp\":\"Mon, Dec 7, 6:55 AM\",\"text\":\"Still no heat. 59 degrees overnight. My kids are sleeping in their coats.\"}]}",
+   "promptTokens": 1074,
+   "completionTokens": 151,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.00062925,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "b493c747",
+   "task": "look",
+   "label": "look E1",
+   "status": 200,
+   "ms": 2426,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"kind\":\"defect\",\"findings\":[{\"condition\":\"mold\",\"observed\":\"Dark grey and black staining covers the lower portion of the white wall tiles and the grout line along the floor, heaviest in the corner at the right side of the frame.\",\"where\":\"tiled wall near the floor\",\"severity\":\"moderate\",\"confidence\":\"high\",\"reading\":null}],\"messages\":[]}",
+   "promptTokens": 930,
+   "completionTokens": 83,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.00047325,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "ede448e7",
+   "task": "look",
+   "label": "look E2",
+   "status": 200,
+   "ms": 2874,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"kind\":\"defect\",\"findings\":[{\"condition\":\"peeling_paint\",\"observed\":\"A patch of paint is chipped and peeling away on the upper white surface, exposing a tan and dark layer beneath, with fine cracks radiating from it.\",\"where\":\"interior shelf or cabinet surface\",\"severity\":\"minor\",\"confidence\":\"high\",\"reading\":null},{\"condition\":\"pests_insects\",\"observed\":\"Numerous small dark specks and several larger dark insect-like bodies are scattered across the white surfaces and along the shelf edge.\",\"where\":\"interior shelf or cabinet surface\",\"severity\":\"moderate\",\"confidence\":\"medium\",\"reading\":null}],\"messages\":[]}",
+   "promptTokens": 1314,
+   "completionTokens": 138,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.000535845,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "d44d3968",
+   "task": "verify",
+   "label": "second look F1 (E1)",
+   "status": 200,
+   "ms": 1121,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"visible\":\"yes\",\"what\":\"Dark black and grey staining spreads along the bottom of the tiled wall and into the corner near the floor, consistent with mold growth.\"}",
+   "promptTokens": 545,
+   "completionTokens": 36,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.00023926499999999995,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "69939894",
+   "task": "verify",
+   "label": "second look F2 (E2)",
+   "status": 200,
+   "ms": 1730,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"visible\":\"yes\",\"what\":\"A patch of paint/plaster is chipped and flaking away on the cabinet back panel, exposing the brown substrate beneath.\"}",
+   "promptTokens": 931,
+   "completionTokens": 35,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.00038104499999999994,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "2ba87556",
+   "task": "dates",
+   "label": "date stamps E3",
+   "status": 200,
+   "ms": 1719,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"stamps\":[\"7:05\",\"Tue, Dec 1, 7:48 AM\",\"Tue, Dec 1, 12:15 PM\",\"Mon, Dec 7, 6:55 AM\"]}",
+   "promptTokens": 602,
+   "completionTokens": 47,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.000258765,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "c24e3f7a",
+   "task": "verify",
+   "label": "second look F3 (E2)",
+   "status": 200,
+   "ms": 2861,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"visible\":\"no\",\"what\":\"The shelf shows dirt, specks, and a chipped paint patch, but no cockroaches or other insects are discernible.\"}",
+   "promptTokens": 932,
+   "completionTokens": 35,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.00038509499999999996,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "3aaac6c6",
+   "task": "thread",
+   "label": "thread",
+   "status": 200,
+   "ms": 1281,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"facts\":[{\"messageId\":\"M1\",\"kind\":\"notice\",\"conditions\":[\"no_heat\",\"pests_insects\",\"mold\"],\"quote\":\"there is no heat again. It's 61 in the apartment this morning and the radiators are cold. Also roaches are coming out of the hole under the sink and the bathroom mold is back.\"},{\"messageId\":\"M2\",\"kind\":\"promise\",\"conditions\":[\"no_heat\"],\"quote\":\"Boiler guy is coming Thursday.\"},{\"messageId\":\"M3\",\"kind\":\"notice\",\"conditions\":[\"no_heat\"],\"quote\":\"Still no heat. 59 degrees overnight. My kids are sleeping in their coats.\"}]}",
+   "promptTokens": 472,
+   "completionTokens": 144,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.000393,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "2e215e5f",
+   "task": "law",
+   "label": "law: peeling_paint",
+   "status": 200,
+   "ms": 843,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"chosen\":[{\"id\":\"nyc-paint\",\"why\":\"The photos show chipped, peeling paint on a wall or ceiling, which this provision requires be repainted or re-covered.\"}]}",
+   "promptTokens": 258,
+   "completionTokens": 42,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.00011271,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "7328dc3c",
+   "task": "law",
+   "label": "law: mold",
+   "status": 200,
+   "ms": 1464,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"chosen\":[{\"id\":\"nyc-allergen-def\",\"why\":\"The black staining on tiles and grout is visible mold, which counts as an indoor mold hazard under this definition.\"},{\"id\":\"nyc-allergen-duty\",\"why\":\"The owner must keep the premises free from indoor allergen hazards, and the photos show mold the owner must address.\"}]}",
+   "promptTokens": 337,
+   "completionTokens": 76,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.000228615,
+   "reasoningSent": "none"
+  },
+  {
+   "key": "3a7f8460",
+   "task": "letter",
+   "label": "letter",
+   "status": 200,
+   "ms": 1260,
+   "model": "deepseek-v4p1-flash-1214-ultrafast",
+   "content": "{\"subject\":\"Repair request: mold, heat, and peeling paint at 2150 Grand Concourse, Apt 5C\",\"paragraphs\":[\"I am writing to request repairs to my apartment at 2150 Grand Concourse, Apt 5C, Bronx, NY 10457. I first reported these conditions on December 1, 2026, and I am asking that repairs begin by December 26, 2026.\",\"Mold: On December 1, 2026, I reported that the bathroom mold was back. As shown in Exhibit E1, dark grey and black staining covers the lower portion of the white wall tiles and the grout line along the floor, heaviest in the corner at the right side of the frame. Under N.Y.C. Admin. Code § 27-2017.1, an owner of a dwelling shall keep the premises free from pests and other indoor allergen hazards and from any condition conducive to indoor allergen hazards.\",\"Heat: On December 1, 2026, I reported that there was no heat and that it was 61 degrees in the apartment that morning with cold radiators. You replied that day that the boiler guy was coming Thursday. On December 7, 2026, I reported that there was still no heat and that it was 59 degrees overnight. My heat log shows readings below the required minimums, including 61°F on December 1 at 7:40 AM, 58°F on December 1 at 11:30 PM, 60°F on December 4 at 7:10 AM, 57°F on December 6 at 11:50 PM, 64°F on December 10 at 2:00 PM, and 60°F on December 14 at 10:30 PM. N.Y.C. Admin. Code § 27-2029(a)(1) requires between the hours of six a.m. and ten p.m., a temperature of at least sixty-eight degrees Fahrenheit whenever the outside temperature falls below fifty-five degrees, and N.Y.C. Admin. Code § 27-2029(a)(2) requires between the hours of ten p.m. and six a.m., a temperature of at least sixty-two degrees Fahrenheit.\",\"Peeling paint: As shown in Exhibit E2, a patch of paint is chipped and peeling away on the upper white surface, exposing a tan and dark layer beneath, with fine cracks radiating from it. N.Y.C. Admin. Code § 27-2013(b)(2) provides: \\\"Repaint or re-cover the walls and ceilings with wallpaper or other acceptable wall covering every three years\\\".\",\"Please arrange for these repairs to begin by December 26, 2026, and send me a written reply confirming what will be done and when.\"]}",
+   "promptTokens": 1346,
+   "completionTokens": 586,
+   "reasoningTokens": 0,
+   "finishReason": "stop",
+   "costUsd": 0.001294815,
+   "reasoningSent": "none"
+  }
+ ],
+ "weather": [
+  {
+   "at": "2026-12-01T07:00",
+   "tempF": 39
+  },
+  {
+   "at": "2026-12-01T23:00",
+   "tempF": 38.7
+  },
+  {
+   "at": "2026-12-04T07:00",
+   "tempF": 44.1
+  },
+  {
+   "at": "2026-12-06T23:00",
+   "tempF": 52.7
+  },
+  {
+   "at": "2026-12-07T06:00",
+   "tempF": 58.9
+  },
+  {
+   "at": "2026-12-10T14:00",
+   "tempF": 49.8
+  },
+  {
+   "at": "2026-12-14T22:00",
+   "tempF": 59.9
+  }
+ ],
+ "live": {
+  "wallMs": 10735,
+  "calls": 11,
+  "failedCalls": 0,
+  "recoveredCalls": 0,
+  "costUsd": 0.004932
+ }
+}
