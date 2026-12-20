@@ -1,4 +1,4 @@
-// Fireworks Nexus client: every model call in FixNotice goes through here.
+// Fireworks Nexus client: every model call in Fixnotice goes through here.
 // Live calls use Nexus Auto (model "auto") on the OpenAI-compatible endpoint.
 // Every exchange can be recorded and replayed so a run can be re-verified without a key.
 import type { LedgerEntry, Task } from "./types";
@@ -83,7 +83,7 @@ export class LiveTransport implements Transport {
         headers: {
           Authorization: `Bearer ${this.apiKey}`,
           "Content-Type": "application/json",
-          "X-Title": "FixNotice",
+          "X-Title": "Fixnotice",
         },
         body: JSON.stringify({
           model: NEXUS_MODEL,

@@ -7,9 +7,9 @@ const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"], style: 
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
-  title: "FixNotice: your photos and texts, filed as a repair case",
+  title: "Fixnotice: your photos and texts, filed as a repair case",
   description:
-    "FixNotice turns a renter's photos and landlord texts into a verified repair case: hashed evidence, findings confirmed by a second look, the exact law quoted, deadlines computed, and a checked repair letter. California, New York City, Oregon and Texas. Built on Fireworks Nexus.",
+    "Fixnotice turns a renter's photos and landlord texts into a verified repair case: hashed evidence, findings confirmed by a second look, the exact law quoted, deadlines computed, and a checked repair letter. California, New York City, Oregon and Texas. Built on Fireworks Nexus.",
 };
 
 export const viewport: Viewport = { themeColor: "#F9F7F5" };

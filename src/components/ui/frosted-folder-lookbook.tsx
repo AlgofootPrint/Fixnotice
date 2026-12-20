@@ -7,7 +7,7 @@ import * as React from "react"
    toward the pointer, a sheen crosses the plastic and the clips catch the light. Hovering
    lifts the prints inside. Opening it pulls the binder clip off, swings the cover round its
    spine until it lands, and slides the prints out over the table; closing puts it all back.
-   FixNotice uses it as the home hero: the folder is the repair case file, the prints are
+   Fixnotice uses it as the home hero: the folder is the repair case file, the prints are
    the exhibits inside it. */
 
 export type FolderSheet = {
@@ -275,7 +275,7 @@ export function FrostedFolderLookbook({
   subtitle = "Evidence file · California & New York City",
   line = "Photos and texts, filed",
   footer = "Not legal advice",
-  wordmark = "FixNotice",
+  wordmark = "Fixnotice",
   sheets = [],
   openLabel = "Open the file",
   closeLabel = "Close the file",

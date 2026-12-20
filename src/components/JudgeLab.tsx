@@ -312,7 +312,7 @@ export function JudgeLab() {
             <p className="error" role="alert">{error}</p>
           )}
           <button type="button" className="btn primary wide" onClick={run} disabled={!files.length || !!preparing}>
-            <Sparkles size={16} aria-hidden="true" /> {preparing ? `Hashing and resizing ${preparing}…` : "Run my photos through FixNotice"}
+            <Sparkles size={16} aria-hidden="true" /> {preparing ? `Hashing and resizing ${preparing}…` : "Run my photos through Fixnotice"}
           </button>
         </div>
 

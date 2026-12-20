@@ -20,9 +20,9 @@ export function Chrome({ current }: { current: "case" | "build" | "judges" }) {
   return (
     <header className="chrome no-print">
       <a className="skip" href="#main">Skip to content</a>
-      <Link href="/" className="wordmark" aria-label="FixNotice: home" onClick={onHome}>
+      <Link href="/" className="wordmark" aria-label="Fixnotice: home" onClick={onHome}>
         <Logo />
-        FixNotice
+        Fixnotice
       </Link>
       <nav aria-label="Main">
         <Link href="/" className="nav-home" aria-label="Home" title="Home" aria-current={current === "case" ? "page" : undefined} onClick={onHome}>
@@ -40,7 +40,7 @@ export function Footer() {
   return (
     <footer className="footer no-print">
       <p>
-        FixNotice is not a law firm and this is not legal advice. Statute text: California Civil Code and Health &amp; Safety Code, New York Real Property Law, and the NYC Housing Maintenance Code, retrieved December 19, 2026; check the current text before relying on it.
+        Fixnotice is not a law firm and this is not legal advice. Statute text: California Civil Code and Health &amp; Safety Code, New York Real Property Law, and the NYC Housing Maintenance Code, retrieved December 19, 2026; check the current text before relying on it.
       </p>
       <p>
         Sample cases are fictional; their photos are open-licence images from Wikimedia Commons or AI-generated illustrations (credits in <code>CREDITS.md</code>). Built on Fireworks Nexus.

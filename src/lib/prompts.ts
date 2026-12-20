@@ -1,4 +1,4 @@
-// Every instruction FixNotice gives a model. Each prompt asks for facts the code can check,
+// Every instruction Fixnotice gives a model. Each prompt asks for facts the code can check,
 // and none asks the model to write legal text of its own.
 import { CONDITIONS, CONDITION_LABEL, type Condition } from "./packs";
 

@@ -3,7 +3,7 @@ import { CaseApp } from "@/components/CaseApp";
 import { Chrome, Footer } from "@/components/Chrome";
 import { Mesh } from "@/components/ui/fixnotice-kit";
 
-export const metadata: Metadata = { title: "Build your own case file · FixNotice" };
+export const metadata: Metadata = { title: "Build your own case file · Fixnotice" };
 
 export default function BuildPage() {
   return (

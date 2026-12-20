@@ -1,5 +1,5 @@
 "use client";
-/* FixNotice kit, adapted from Corbel's motion vocabulary: things arrive fast and settle long,
+/* Fixnotice kit, adapted from Corbel's motion vocabulary: things arrive fast and settle long,
    figures count to their value, a pill travels between tabs, a segmented control slides its thumb. */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
@@ -8,7 +8,7 @@ export const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
 const BACK: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** The FixNotice mark: a T whose stem carries a lit keyhole. Rounded tile, ink to teal. */
+/** The Fixnotice mark: a T whose stem carries a lit keyhole. Rounded tile, ink to teal. */
 export function Logo({ className = "" }: { className?: string }) {
   const id = useId().replace(/:/g, "");
   return (

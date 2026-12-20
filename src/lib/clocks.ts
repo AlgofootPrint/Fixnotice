@@ -65,7 +65,7 @@ export function clocks(input: ClockInput): Clock[] {
         ({ start, end, left }) => left >= 0
           ? `Notice was given on ${fmt(start)}. The 30th day after notice is ${fmt(end)}; after that, a repair-and-deduct is presumed to come after a reasonable time (${left} day${left === 1 ? "" : "s"} to go).`
           : `Notice was given on ${fmt(start)}. The 30th day after notice was ${fmt(end)}, ${-left} day${left === -1 ? "" : "s"} ago, so a repair-and-deduct now is presumed to come after a reasonable time.`,
-        "Starts when the landlord is notified. Send written notice and keep a copy: FixNotice drafts it for you."),
+        "Starts when the landlord is notified. Send written notice and keep a copy: Fixnotice drafts it for you."),
       clock("ca-retaliation", "Protection from retaliation", ["ca-retaliation", "ca-retaliation-notice"], firstNotice, retaliation, asOf,
         ({ start, end, left }) => left >= 0
           ? `For 180 days after your notice of ${fmt(start)} (through ${fmt(end)}, ${left} days left), the landlord may not evict you, raise the rent or cut services in retaliation, if you are not behind on rent.`
@@ -159,7 +159,7 @@ export function checkHeat(r: HeatReading): HeatCheck {
   }
   if (r.outdoorF == null) {
     return { reading: r, period, minimumF: 68, verdict: r.indoorF >= 68 ? "meets_minimum" : "depends_on_outdoor", provisionId,
-      plain: r.indoorF >= 68 ? `${when} (day): ${r.indoorF}°F inside meets the 68°F daytime minimum.` : `${when} (day): ${r.indoorF}°F inside is below 68°F; that breaks the rule if it was below 55°F outside, which FixNotice could not confirm for this hour.` };
+      plain: r.indoorF >= 68 ? `${when} (day): ${r.indoorF}°F inside meets the 68°F daytime minimum.` : `${when} (day): ${r.indoorF}°F inside is below 68°F; that breaks the rule if it was below 55°F outside, which Fixnotice could not confirm for this hour.` };
   }
   if (r.outdoorF >= 55) {
     return { reading: r, period, minimumF: null, verdict: "meets_minimum", provisionId, plain: `${when} (day): it was ${r.outdoorF}°F outside, at or above 55°F, so the daytime minimum did not apply.` };
