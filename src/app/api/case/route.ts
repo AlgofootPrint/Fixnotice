@@ -19,7 +19,7 @@ const text = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/[\u0
 /** Validate an uploaded case. Returns an error message, or the cleaned input. */
 function cleanInput(raw: unknown): CaseInput | string {
   const o = (raw ?? {}) as Record<string, unknown>;
-  if (o.pack !== "ca" && o.pack !== "nyc") return "Choose California or New York City.";
+  if (o.pack !== "ca" && o.pack !== "nyc" && o.pack !== "or" && o.pack !== "tx") return "Choose California, New York City, Oregon or Texas.";
   if (typeof o.asOf !== "string" || !DATE.test(o.asOf)) return "Missing today's date.";
   const files = Array.isArray(o.files) ? o.files : [];
   if (!files.length) return "Add at least one photo or screenshot.";

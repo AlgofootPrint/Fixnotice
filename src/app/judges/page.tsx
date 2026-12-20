@@ -6,6 +6,8 @@ import { DRILLS } from "@/lib/replay";
 import type { CaseResult } from "@/lib/types";
 import la from "../../../data/results/la.result.json";
 import nyc from "../../../data/results/nyc.result.json";
+import pdx from "../../../data/results/pdx.result.json";
+import hou from "../../../data/results/hou.result.json";
 
 export const metadata: Metadata = { title: "How Tenantable works" };
 
@@ -16,7 +18,7 @@ const STEPS = [
   ["Dates", "Code", "Resolves stamps like “Tue, Nov 3, 9:14 AM” or “Yesterday” against the screenshot's date. A model never assigns a year."],
   ["Thread", "Nexus", "Labels notices, promises, refusals and blame. Every quote must appear in that message; a “notice” must come from the tenant."],
   ["Law", "Nexus, choosing from a fixed list", `Offered only the curated provisions for that problem (${PROVISIONS.length} in all, each verified word for word against the statute text at a pinpoint). Any other id is rejected.`],
-  ["Clocks and heat rule", "Code", "California's 30-day reasonable-time presumption, 180-day retaliation window and 35-day inspection rule; New York's one-year retaliation presumption; NYC § 27-2029 hour by hour against Open-Meteo outdoor temperatures."],
+  ["Clocks and heat rule", "Code", "California: 30-day reasonable-time presumption, 180-day retaliation window, 35-day inspection rule. New York City: one-year retaliation presumption, and § 27-2029 hour by hour against Open-Meteo outdoor temperatures. Oregon: 30-day notice to remedy, 48-hour essential-service notice, retaliation protection. Texas: seven-day reasonable-time presumption, six-month retaliation window."],
   ["Letter", "Nexus drafts, code checks", "Every sentence is checked: a citation, exhibit, date or quotation that is not in this case removes the sentence, and the removal is shown."],
 ] as const;
 
@@ -38,7 +40,7 @@ function Stat({ r, name }: { r: CaseResult; name: string }) {
 }
 
 export default function Judges() {
-  const runs = [la, nyc] as unknown as CaseResult[];
+  const runs = [la, nyc, pdx, hou] as unknown as CaseResult[];
   const models = [...new Set(runs.flatMap((r) => r.ledger.map((e) => e.servedModel).filter(Boolean)))];
   return (
     <>
@@ -67,16 +69,18 @@ export default function Judges() {
         </section>
 
         <section className="sheet">
-          <h2>The two recorded sample cases</h2>
-          <p className="sub">Recorded live on Fireworks Nexus with <code>model: &quot;auto&quot;</code>; Nexus routed every call to {models.join(", ")}. Replays serve those exact replies, so the result is identical without a key. <code>npm run verify</code> replays both, re-checks every hash, quote, citation and letter sentence independently, and runs every drill below.</p>
+          <h2>The four recorded sample cases</h2>
+          <p className="sub">Recorded live on Fireworks Nexus with <code>model: &quot;auto&quot;</code>; Nexus routed every call to {models.join(", ")}. Replays serve those exact replies, so the result is identical without a key. <code>npm run verify</code> replays all four, re-checks every hash, quote, citation and letter sentence independently, and runs every drill below.</p>
           <div className="ledger-wrap">
             <table className="ledger">
               <thead>
                 <tr><th>Case</th><th>Images</th><th>Findings confirmed</th><th>Messages</th><th>Problems</th><th>Citations</th><th>Nexus calls</th><th>Live time</th><th>Cost</th></tr>
               </thead>
               <tbody>
-                <Stat r={runs[0]} name="Los Angeles" />
-                <Stat r={runs[1]} name="New York City" />
+                <Stat r={runs[0]} name="Los Angeles (CA)" />
+                <Stat r={runs[1]} name="New York City (NYC)" />
+                <Stat r={runs[2]} name="Portland (OR)" />
+                <Stat r={runs[3]} name="Houston (TX)" />
               </tbody>
             </table>
           </div>
@@ -96,7 +100,7 @@ export default function Judges() {
           <h2>Limits, stated plainly</h2>
           <ul className="limits">
             <li><b>Not legal advice.</b> The file quotes the law and counts days; it does not tell anyone whether to withhold rent, repair and deduct, or sue.</li>
-            <li><b>Two jurisdictions.</b> California statewide law and New York City. The statute text was retrieved on December 19, 2026, and can change.</li>
+            <li><b>Four jurisdictions today: California, New York City, Oregon and Texas.</b> More states are coming soon; a state joins only after its statutes are checked word for word. The statute text was retrieved on December 19–20, 2026, and can change. Texas has no itemised habitability list, so most Texas conditions rest on one standard: that the condition materially affects the physical health or safety of an ordinary tenant.</li>
             <li><b>Vision can be wrong.</b> That is why every finding needs a second look, and why disagreements are shown rather than resolved by the model.</li>
             <li><b>A hash proves a file is unchanged since it was hashed,</b> not when the photo was taken. Each date is labelled with where it came from (photo metadata, file date, or typed in).</li>
             <li><b>Heat checks use a city-level weather point,</b> not the tenant&apos;s address, so outdoor temperatures are for New York City as a whole.</li>

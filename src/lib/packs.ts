@@ -4,6 +4,8 @@
 // chooses among these provisions for a finding and explains the fit in plain words.
 import caLaw from "../../data/law/ca.json";
 import nycLaw from "../../data/law/nyc.json";
+import orLaw from "../../data/law/or.json";
+import txLaw from "../../data/law/tx.json";
 import type { LawSection, PackId } from "./law";
 
 export const CONDITIONS = [
@@ -156,6 +158,69 @@ export const PROVISIONS: Provision[] = [
     note: "Does not apply to owner-occupied buildings with fewer than four units, or if the tenant caused the condition (§ 223-b(6))." }),
   P({ id: "nyc-retaliation-year", pack: "nyc", section: "nyc-rpl-223-b", pinpoint: "N.Y. Real Prop. Law § 223-b(5)", role: "clock", conditions: [],
     quote: "a rebuttable presumption that the landlord is acting in retaliation shall be created if the tenant establishes that the landlord served a notice to quit, or instituted an action or proceeding to recover possession, or attempted to substantially alter the terms of the tenancy, within one year after" }),
+  // ---------------- Oregon ----------------
+  P({ id: "or-duty", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)", role: "duty", conditions: [],
+    quote: "A landlord shall at all times during the tenancy maintain the dwelling unit in a habitable condition. For purposes of this section, a dwelling unit shall be considered unhabitable if it substantially lacks:" }),
+  P({ id: "or-weather", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(a)", role: "condition", conditions: ["water_leak", "broken_window_or_door", "mold"],
+    quote: "Effective waterproofing and weather protection of roof and exterior walls, including windows and doors;" }),
+  P({ id: "or-plumbing", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(b)", role: "condition", conditions: ["plumbing", "water_leak"],
+    quote: "Plumbing facilities that conform to applicable law in effect at the time of installation and are maintained in good working order;" }),
+  P({ id: "or-hotwater", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(c)(A)", role: "condition", conditions: ["no_hot_water"],
+    quote: "Under the control of the tenant or landlord and is capable of producing hot and cold running water;" }),
+  P({ id: "or-heat", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(d)", role: "condition", conditions: ["no_heat"],
+    quote: "Adequate heating facilities that conform to applicable law at the time of installation and are maintained in good working order;" }),
+  P({ id: "or-electric", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(e)", role: "condition", conditions: ["electrical_hazard"],
+    quote: "Electrical lighting with wiring and electrical equipment that conform to applicable law at the time of installation and is maintained in good working order;" }),
+  P({ id: "or-clean", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(f)", role: "condition", conditions: ["pests_rodents", "pests_insects", "garbage"],
+    quote: "clean, sanitary and free from all accumulations of debris, filth, rubbish, garbage, rodents and vermin" }),
+  P({ id: "or-receptacles", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(g)", role: "condition", conditions: ["garbage"],
+    quote: "an adequate number of appropriate receptacles for garbage and rubbish in clean condition and good repair" }),
+  P({ id: "or-floors", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(h)", role: "condition", conditions: ["structural", "peeling_paint"],
+    quote: "Floors, walls, ceilings, stairways and railings maintained in good repair;" }),
+  P({ id: "or-appliances", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(i)", role: "condition", conditions: ["appliance"],
+    quote: "Ventilating, air conditioning and other facilities and appliances, including elevators, maintained in good repair if supplied or required to be supplied by the landlord;" }),
+  P({ id: "or-locks", pack: "or", section: "or-90.320", pinpoint: "ORS 90.320(1)(L)", role: "condition", conditions: ["lock_or_security", "broken_window_or_door"],
+    quote: "Working locks for all dwelling entrance doors and latches for all windows, by which access may be had to the dwelling unit;" }),
+  P({ id: "or-notice-terminate", pack: "or", section: "or-90.360", pinpoint: "ORS 90.360(1)(a)", role: "clock", conditions: [],
+    quote: "the tenant may deliver a written notice to the landlord specifying the acts and omissions constituting the breach and that the rental agreement will terminate upon a date not less than 30 days after delivery of the notice if the breach is not remedied in seven days in the case of an essential service or 30 days in all other cases",
+    note: "If the breach is remedied before the date in the notice, the tenancy does not end (§ 90.360(1)(b))." }),
+  P({ id: "or-damages", pack: "or", section: "or-90.360", pinpoint: "ORS 90.360(2)", role: "remedy", conditions: [],
+    quote: "the tenant may recover damages and obtain injunctive relief for any noncompliance by the landlord with the rental agreement",
+    note: "Not available for a condition caused by the tenant, or one the landlord neither knew nor should have known about." }),
+  P({ id: "or-essential", pack: "or", section: "or-90.365", pinpoint: "ORS 90.365(1)(a)", role: "remedy", conditions: [],
+    quote: "Procure reasonable amounts of the essential service during the period of the landlord’s noncompliance and deduct their actual and reasonable cost from the rent",
+    note: "After written notice and a reasonable time to supply the essential service. Essential services include heat, plumbing, hot and cold running water, gas, electricity, locks and latches, and any cooking appliance or refrigerator the landlord supplies." }),
+  P({ id: "or-essential-48h", pack: "or", section: "or-90.365", pinpoint: "ORS 90.365(2)", role: "clock", conditions: [],
+    quote: "the tenant may give written notice to the landlord specifying the breach and that the rental agreement shall terminate in not less than 48 hours unless the breach is remedied within that period",
+    note: "Only when the lack of an essential service poses an imminent and serious threat to the tenant’s health, safety or property." }),
+  P({ id: "or-retaliation", pack: "or", section: "or-90.385", pinpoint: "ORS 90.385(1)", role: "retaliation", conditions: [],
+    quote: "a landlord may not retaliate by increasing rent or decreasing services, by serving a notice to terminate the tenancy or by bringing or threatening to bring an action for possession after:",
+    note: "The landlord may still bring an eviction case in the situations listed in § 90.385(4), for example if the tenant is in default in rent." }),
+  P({ id: "or-retaliation-complaint", pack: "or", section: "or-90.385", pinpoint: "ORS 90.385(1)(b)", role: "retaliation", conditions: [],
+    quote: "The tenant has made any complaint to the landlord that is in good faith and related to the tenancy;" }),
+  P({ id: "or-retaliation-agency", pack: "or", section: "or-90.385", pinpoint: "ORS 90.385(1)(a)(A)", role: "retaliation", conditions: [],
+    quote: "A building, health or housing code materially affecting health or safety;" }),
+
+  // ---------------- Texas ----------------
+  P({ id: "tx-duty", pack: "tx", section: "tx-92.052", pinpoint: "Tex. Prop. Code § 92.052(a)", role: "duty", conditions: [],
+    quote: "A landlord shall make a diligent effort to repair or remedy a condition if:",
+    note: "Only if the tenant is not behind on rent when notice is given, and not for a condition caused by the tenant, a member of the tenant’s family, or a guest (§ 92.052(b))." }),
+  P({ id: "tx-health-safety", pack: "tx", section: "tx-92.052", pinpoint: "Tex. Prop. Code § 92.052(a)(3)(A)", role: "condition", conditions: ["water_leak", "mold", "no_heat", "pests_rodents", "pests_insects", "electrical_hazard", "broken_window_or_door", "lock_or_security", "plumbing", "gas", "structural", "garbage", "peeling_paint", "other"],
+    quote: "materially affects the physical health or safety of an ordinary tenant;",
+    note: "Texas has no itemised habitability list: the condition must materially affect the physical health or safety of an ordinary tenant. No duty applies to a condition caused by the tenant, a member of the tenant’s family, or a guest (§ 92.052(b))." }),
+  P({ id: "tx-hotwater", pack: "tx", section: "tx-92.052", pinpoint: "Tex. Prop. Code § 92.052(a)(3)(B)", role: "condition", conditions: ["no_hot_water"],
+    quote: "arises from the landlord’s failure to provide and maintain in good operating condition a device to supply hot water of a minimum temperature of 120 degrees Fahrenheit." }),
+  P({ id: "tx-seven-days", pack: "tx", section: "tx-92.056", pinpoint: "Tex. Prop. Code § 92.056(d)", role: "clock", conditions: [],
+    quote: "in determining whether a period of time is a reasonable time to repair or remedy a condition, there is a rebuttable presumption that seven days is a reasonable time",
+    note: "The tenant must give a subsequent written notice after a reasonable time, or send the first notice by certified or registered mail or another tracked mail (§ 92.056(b)(3))." }),
+  P({ id: "tx-repair-deduct", pack: "tx", section: "tx-92.0561", pinpoint: "Tex. Prop. Code § 92.0561(a)", role: "remedy", conditions: [],
+    quote: "the tenant may have the condition repaired or remedied and may deduct the cost from a subsequent rent payment as provided in this section.",
+    note: "The deduction may not exceed one month’s rent or $500, whichever is greater (§ 92.0561(b)). Repair and deduct is allowed only in the situations listed in § 92.0561(d)(3), for example a housing official’s written notice that the condition materially affects health or safety, and the notice must say the tenant intends to repair." }),
+  P({ id: "tx-retaliation", pack: "tx", section: "tx-92.331", pinpoint: "Tex. Prop. Code § 92.331(a)(2)", role: "retaliation", conditions: [],
+    quote: "gives a landlord a notice to repair or exercise a remedy under this chapter;" }),
+  P({ id: "tx-retaliation-six-months", pack: "tx", section: "tx-92.331", pinpoint: "Tex. Prop. Code § 92.331(b)", role: "clock", conditions: [],
+    quote: "A landlord may not, within six months after the date of the tenant’s action under Subsection (a), retaliate against the tenant by:",
+    note: "Includes filing an eviction case, cutting services, raising the rent or terminating the lease, except on the grounds listed in § 92.332." }),
 ];
 
 export interface Pack {
@@ -177,6 +242,18 @@ export const PACKS: Record<PackId, Pack> = {
     name: "New York City",
     sections: nycLaw as LawSection[],
     complaint: { agency: "NYC Housing Preservation and Development (HPD), through 311", how: "File a complaint at portal.311.nyc.gov or call 311; HPD can inspect and issue violations.", url: "https://portal.311.nyc.gov/" },
+  },
+  or: {
+    id: "or",
+    name: "Oregon",
+    sections: orLaw as LawSection[],
+    complaint: { agency: "your city or county building or housing code enforcement office", how: "Ask for a housing inspection. Oregon has no statewide housing inspector; local code enforcement handles habitability complaints. For legal help, Oregon Law Center and Legal Aid Services of Oregon give free advice to low-income tenants.", url: "https://oregonlawhelp.org/" },
+  },
+  tx: {
+    id: "tx",
+    name: "Texas",
+    sections: txLaw as LawSection[],
+    complaint: { agency: "your city or county code enforcement office", how: "Ask for a housing inspection. Texas has no statewide housing inspector, and many cities do not inspect rental interiors; a local housing or health official’s written notice is also what unlocks the repair-and-deduct remedy in § 92.0561(d)(3)(D).", url: "https://www.texasattorneygeneral.gov/consumer-protection" },
   },
 };
 

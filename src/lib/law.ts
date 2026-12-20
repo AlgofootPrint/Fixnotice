@@ -2,7 +2,7 @@
 // Section texts live in data/law/<pack>.json (built by scripts/build-law.ts) and are never edited by hand.
 import { norm } from "./text";
 
-export type PackId = "ca" | "nyc";
+export type PackId = "ca" | "nyc" | "or" | "tx";
 
 export interface LawSection {
   id: string;
@@ -39,6 +39,16 @@ export function subdivisionAt(text: string, lineIndex: number): string {
   for (let i = 0; i <= lineIndex && i < lines.length; i++) {
     const mk = marker(lines[i], prevLower);
     if (!mk) continue;
+    // A capital letter that continues a lowercase list: "(k)" then "(L)" then "(m)" (ORS 90.320 skips lowercase l).
+    if (mk.style === "paren-upper") {
+      // an upper marker that does not continue the upper list closes that list (A, B, then L is not C)
+      while (stack.length && stack[stack.length - 1].style === "paren-upper" && String.fromCharCode(stack[stack.length - 1].label.charCodeAt(0) + 1) !== mk.label) stack.pop();
+      const top = stack[stack.length - 1];
+      if (top && top.style === "paren-lower" && top.label.length === 1 && String.fromCharCode(top.label.charCodeAt(0) + 1).toUpperCase() === mk.label) {
+        stack.pop();
+        mk.style = "paren-lower";
+      }
+    }
     if (mk.style === "paren-lower" || mk.style === "dot-lower") prevLower = mk.label;
     const at = stack.findIndex((s) => s.style === mk.style);
     if (at >= 0) stack.splice(at);

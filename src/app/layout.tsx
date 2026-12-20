@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weigh
 export const metadata: Metadata = {
   title: "Tenantable: your photos and texts, filed as a repair case",
   description:
-    "Tenantable turns a renter's photos and landlord texts into a verified repair case: hashed evidence, findings confirmed by a second look, the exact law quoted, deadlines computed, and a checked repair letter. California and New York City. Built on Fireworks Nexus.",
+    "Tenantable turns a renter's photos and landlord texts into a verified repair case: hashed evidence, findings confirmed by a second look, the exact law quoted, deadlines computed, and a checked repair letter. California, New York City, Oregon and Texas. Built on Fireworks Nexus.",
 };
 
 export const viewport: Viewport = { themeColor: "#F9F7F5" };

@@ -379,7 +379,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
         <ol className="steps">
           <li><b>Send the letter in writing</b> and keep proof of the date: email, a text with the letter attached, or certified mail. A dated written notice is what starts the deadlines above.</li>
           <li><b>Ask for an inspection.</b> {pack.complaint.agency}: {pack.complaint.how} <a href={pack.complaint.url} target="_blank" rel="noreferrer">{pack.complaint.url.replace(/^https?:\/\//, "")}</a></li>
-          <li><b>Keep adding evidence</b> with dates: new photos, every reply, and {r.pack === "nyc" ? "heat readings morning and night" : "receipts for anything you pay to fix"}.</li>
+          <li><b>Keep adding evidence</b> with dates: new photos, every reply, and {r.pack === "nyc" ? "heat readings morning and night" : r.pack === "or" || r.pack === "tx" ? "receipts for any repair you arrange under the rules in this file" : "receipts for anything you pay to fix"}.</li>
           <li><b>Talk to a tenant union or legal aid</b> before withholding rent or repairing and deducting. Those remedies have conditions this file does not check.</li>
         </ol>
       </section>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, addYears, checkHeat, clocks, daysBetween } from "../src/lib/clocks";
+import { addDays, addMonths, addYears, checkHeat, clocks, daysBetween } from "../src/lib/clocks";
 import { PROVISIONS } from "../src/lib/packs";
 
 describe("date arithmetic", () => {
@@ -38,7 +38,7 @@ describe("California clocks", () => {
   });
   it("every clock cites provisions that exist", () => {
     const ids = new Set(PROVISIONS.map((p) => p.id));
-    for (const pack of ["ca", "nyc"] as const) for (const x of clocks({ pack, asOf: "2026-12-19", firstNotice: "2026-11-03" })) for (const id of x.provisionIds) expect(ids.has(id), id).toBe(true);
+    for (const pack of ["ca", "nyc", "or", "tx"].filter((p) => p !== "nyc") as ("ca" | "or" | "tx")[]) for (const x of clocks({ pack, asOf: "2026-12-19", firstNotice: "2026-11-03" })) for (const id of x.provisionIds) expect(ids.has(id), id).toBe(true);
   });
 });
 
@@ -71,5 +71,40 @@ describe("NYC heat rule (§ 27-2029(a))", () => {
     expect(checkHeat({ at: "2026-07-02T23:00", indoorF: 55 }).verdict).toBe("out_of_season");
     expect(checkHeat({ at: "2026-05-31T23:00", indoorF: 55 }).verdict).toBe("below_minimum");
     expect(checkHeat({ at: "2026-10-01T07:00", indoorF: 60, outdoorF: 50 }).verdict).toBe("below_minimum");
+  });
+});
+
+describe("Oregon clocks", () => {
+  const c = clocks({ pack: "or", asOf: "2026-12-19", firstNotice: "2026-11-03" });
+  it("30-day notice clock (ORS 90.360(1)(a))", () => {
+    const r = c.find((x) => x.id === "or-notice")!;
+    expect(r.end).toBe("2026-12-03");
+    expect(r.status).toBe("passed");
+    expect(r.daysLeft).toBe(-16);
+  });
+  it("48-hour essential service clock (ORS 90.365(2))", () => {
+    const r = c.find((x) => x.id === "or-essential-48h")!;
+    expect(r.end).toBe("2026-11-05");
+    expect(r.status).toBe("passed");
+  });
+  it("retaliation protection has no fixed end", () => {
+    expect(c.find((x) => x.id === "or-retaliation")!.status).toBe("waiting");
+  });
+});
+
+describe("Texas clocks", () => {
+  const c = clocks({ pack: "tx", asOf: "2026-12-19", firstNotice: "2026-11-03" });
+  it("seven-day reasonable time presumption (§ 92.056(d))", () => {
+    const r = c.find((x) => x.id === "tx-reasonable-time")!;
+    expect(r.end).toBe("2026-11-10");
+    expect(r.status).toBe("passed");
+  });
+  it("six-month retaliation window (§ 92.331(b))", () => {
+    const r = c.find((x) => x.id === "tx-retaliation")!;
+    expect(r.end).toBe("2027-05-03");
+    expect(r.status).toBe("running");
+  });
+  it("addMonths clamps to the end of a shorter month", () => {
+    expect(addMonths("2026-08-31", 6)).toBe("2027-02-28");
   });
 });

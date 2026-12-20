@@ -26,6 +26,14 @@ describe("statute corpus", () => {
     for (const c of nycCovered) expect(provisionsFor("nyc", c).length, `nyc ${c}`).toBeGreaterThan(0);
   });
 
+  it("Oregon and Texas cover the core conditions and their clocks cite real provisions", () => {
+    for (const c of ["water_leak", "mold", "no_heat", "no_hot_water", "pests_rodents", "pests_insects", "electrical_hazard", "broken_window_or_door", "lock_or_security", "plumbing", "structural", "garbage", "peeling_paint"] as const) {
+      expect(provisionsFor("or", c).length, `or ${c}`).toBeGreaterThan(0);
+      expect(provisionsFor("tx", c).length, `tx ${c}`).toBeGreaterThan(0);
+    }
+    expect(provisionsFor("or", "appliance").length).toBeGreaterThan(0);
+  });
+
   it("pinpoints follow the statute's own nesting", () => {
     const text = "(a) Intro\n(1) One\n(A) Sub\n(i) Roman\n(2) Two\n(b) Next";
     expect(subdivisionAt(text, 3)).toBe("(a)(1)(A)(i)");
@@ -45,7 +53,7 @@ describe("statute corpus", () => {
     for (const pack of Object.values(PACKS)) {
       for (const s of pack.sections) {
         expect(s.source.url).toMatch(/^https:\/\//);
-        expect(s.source.retrieved).toBe("2026-12-19");
+        expect(s.source.retrieved).toMatch(/^2026-12-(19|20)$/);
         expect(s.text.length).toBeGreaterThan(40);
       }
     }

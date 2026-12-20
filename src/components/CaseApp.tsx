@@ -6,6 +6,8 @@ import { Clock3, EyeOff, FilePlus2, FileText, MapPin, Scale, Sparkles, Upload, X
 import { localStamp, prepareFile } from "@/lib/prepare";
 import { SAMPLES } from "@/lib/samples";
 import type { CaseEvent, CaseResult, EvidenceFile, Finding, LedgerEntry, Stage } from "@/lib/types";
+import { PACKS } from "@/lib/packs";
+import type { PackId } from "@/lib/law";
 import { CaseFile } from "./CaseFile";
 import { HOME_EVENT } from "./Chrome";
 import { Sticker } from "./Bits";
@@ -51,7 +53,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
   const [drill, setDrill] = useState("");
   const [key, setKey] = useState("");
   // own case
-  const [pack, setPack] = useState<"ca" | "nyc">("ca");
+  const [pack, setPack] = useState<PackId>("ca");
   const [tenant, setTenant] = useState({ name: "", address: "" });
   const [landlord, setLandlord] = useState("");
   const [files, setFiles] = useState<EvidenceFile[]>([]);
@@ -233,16 +235,16 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
             <div className="own">
               <fieldset className="juris">
                 <legend>Where is the home?</legend>
-                {(["ca", "nyc"] as const).map((p) => (
+                {(["ca", "nyc", "or", "tx"] as const).map((p) => (
                   <label key={p} className={pack === p ? "on" : ""}>
                     <input type="radio" name="pack" checked={pack === p} onChange={() => setPack(p)} />
-                    {p === "ca" ? "California" : "New York City"}
+                    {PACKS[p].name}
                   </label>
                 ))}
               </fieldset>
               <p className="soon-note">
                 <MapPin size={14} aria-hidden="true" />
-                <span><b>More states coming soon.</b> California and New York City today. A state joins only after its statutes are checked word for word, so the list grows slowly on purpose.</span>
+                <span><b>More states coming soon.</b> California, New York City, Oregon and Texas today. A state joins only after its statutes are checked word for word, so the list grows slowly on purpose.</span>
               </p>
               <div className="grid2">
                 <label className="field">
@@ -348,7 +350,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
     <div ref={top}>
       <section className="hero" aria-labelledby="hero-h">
         <div className="hero-copy">
-          <p className="hero-kicker"><i aria-hidden="true" /> For renters in California and New York City · more states coming soon</p>
+          <p className="hero-kicker"><i aria-hidden="true" /> For renters in California, New York City, Oregon and Texas · more states coming soon</p>
           <h1 id="hero-h">Your photos and texts, <em>filed as a repair case.</em></h1>
           <p className="hero-lede">
             Open the folder: every exhibit is looked at twice, the law is quoted word for word, the deadlines are counted in code, and the repair letter cites nothing your evidence cannot back.
@@ -435,7 +437,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
                 </Link>
                 <p className="soon-note soon-home">
                   <MapPin size={14} aria-hidden="true" />
-                  <span><b>More states coming soon.</b> California and New York City today.</span>
+                  <span><b>More states coming soon.</b> California, New York City, Oregon and Texas today.</span>
                 </p>
 
                 <fieldset className="modes">

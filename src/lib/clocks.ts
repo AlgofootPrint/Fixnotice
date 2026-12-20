@@ -14,6 +14,14 @@ export function addYears(date: string, n: number): string {
   if (t.getUTCMonth() !== m - 1) t.setUTCDate(0); // Feb 29 + 1 year -> Feb 28
   return t.toISOString().slice(0, 10);
 }
+/** Calendar months on a date: the day is clamped to the end of the target month (Jan 31 + 1 month -> Feb 28). */
+export function addMonths(date: string, n: number): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + n, 1));
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  t.setUTCDate(Math.min(d, last));
+  return t.toISOString().slice(0, 10);
+}
 export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 }
@@ -70,13 +78,49 @@ export function clocks(input: ClockInput): Clock[] {
         `Starts only after a housing inspector inspects and notifies the landlord in writing. Ask ${"your city or county code enforcement office"} for an inspection.`),
     ];
   }
-  const presumption = firstNotice ? addYears(firstNotice, 1) : null;
+  if (pack === "nyc") {
+    const presumption = firstNotice ? addYears(firstNotice, 1) : null;
+    return [
+      clock("nyc-retaliation", "Presumption of retaliation", ["nyc-retaliation", "nyc-retaliation-year"], firstNotice, presumption, asOf,
+        ({ start, end, left }) => left >= 0
+          ? `If the landlord moves to evict you or substantially change your tenancy within one year of your good-faith complaint of ${fmt(start)} (through ${fmt(end)}), the law presumes it is retaliation and the landlord must prove otherwise.`
+          : `The one-year presumption after your complaint of ${fmt(start)} ended on ${fmt(end)}. A new good-faith complaint starts a new one.`,
+        "Starts on the date of your good-faith complaint to the landlord or to HPD/311."),
+    ];
+  }
+  if (pack === "or") {
+    const thirty = firstNotice ? addDays(firstNotice, 30) : null;
+    const fortyEight = firstNotice ? addDays(firstNotice, 2) : null;
+    return [
+      clock("or-notice", "Time to remedy after written notice", ["or-notice-terminate"], firstNotice, thirty, asOf,
+        ({ start, end, left }) => left >= 0
+          ? `Written notice was given on ${fmt(start)}. The landlord has 30 days to remedy the breach (7 days for an essential service); if it is not remedied, the tenancy can end on a date not less than 30 days after the notice: ${fmt(end)} (${left} day${left === 1 ? "" : "s"} to go).`
+          : `Written notice was given on ${fmt(start)}. The 30 days ended on ${fmt(end)}, ${-left} day${left === -1 ? "" : "s"} ago: if the breach was not remedied (7 days for an essential service), the tenancy may end on a date not less than 30 days after the notice.`,
+        "Starts when the landlord receives written notice describing the breach. Send written notice and keep a copy."),
+      clock("or-essential-48h", "Essential service: 48-hour termination", ["or-essential-48h", "or-essential"], firstNotice, fortyEight, asOf,
+        ({ start, end, left }) => left >= 0
+          ? `If the written notice of ${fmt(start)} said the tenancy would end in 48 hours because the lack of an essential service is an imminent and serious threat to health, safety or property, it could end on ${fmt(end)} (${left} day${left === 1 ? "" : "s"} to go) unless the landlord remedied it.`
+          : `A 48-hour notice given on ${fmt(start)} could have ended the tenancy on ${fmt(end)} (${-left} day${left === -1 ? "" : "s"} ago) if the lack of an essential service was an imminent and serious threat and the landlord did not remedy it.`,
+        "Only for heat, hot water, plumbing, gas, electricity or another essential service whose loss is an imminent and serious threat to health, safety or property, with a written notice that says the tenancy ends in 48 hours."),
+      clock("or-retaliation", "Protection from retaliation", ["or-retaliation", "or-retaliation-complaint", "or-retaliation-agency"], firstNotice, null, asOf,
+        ({ start }) => `After your good-faith complaint of ${fmt(start)}, the landlord may not raise the rent, cut services, serve a notice to terminate or bring an eviction case in retaliation.`,
+        "No fixed period: the protection follows a good-faith complaint to the landlord or to a building, health or housing agency."),
+    ];
+  }
+  // Texas
+  const reasonable = firstNotice ? addDays(firstNotice, 7) : null;
+  const sixMonths = firstNotice ? addMonths(firstNotice, 6) : null;
   return [
-    clock("nyc-retaliation", "Presumption of retaliation", ["nyc-retaliation", "nyc-retaliation-year"], firstNotice, presumption, asOf,
+    clock("tx-reasonable-time", "Reasonable time to repair", ["tx-seven-days", "tx-repair-deduct"], firstNotice, reasonable, asOf,
       ({ start, end, left }) => left >= 0
-        ? `If the landlord moves to evict you or substantially change your tenancy within one year of your good-faith complaint of ${fmt(start)} (through ${fmt(end)}), the law presumes it is retaliation and the landlord must prove otherwise.`
-        : `The one-year presumption after your complaint of ${fmt(start)} ended on ${fmt(end)}. A new good-faith complaint starts a new one.`,
-      "Starts on the date of your good-faith complaint to the landlord or to HPD/311."),
+        ? `Notice was given on ${fmt(start)}. Texas presumes seven days is a reasonable time to repair or remedy the condition (through ${fmt(end)}, ${left} day${left === 1 ? "" : "s"} to go); after that, a landlord who has not made a diligent effort can be liable for the tenant’s remedies.`
+        : `Notice was given on ${fmt(start)}. The seven-day presumption ended on ${fmt(end)}, ${-left} day${left === -1 ? "" : "s"} ago: a landlord who still has not made a diligent effort can be liable for the tenant’s remedies (ending the lease, or repairing and deducting up to one month’s rent or $500, whichever is greater).`,
+      "Starts when the landlord receives written notice of the condition, and the tenant is not behind on rent. Send written notice and keep a copy."),
+    clock("tx-retaliation", "Protection from retaliation", ["tx-retaliation", "tx-retaliation-six-months"], firstNotice, sixMonths, asOf,
+      ({ start, end, left }) => left >= 0
+        ? `For six months after your notice to repair of ${fmt(start)} (through ${fmt(end)}, ${left} day${left === 1 ? "" : "s"} to go), the landlord may not retaliate by filing an eviction case, cutting services, raising the rent or terminating the lease, except on the grounds in § 92.332.`
+        : `The six-month retaliation window after your notice of ${fmt(start)} ended on ${fmt(end)}. A new notice or complaint starts a new one.`,
+      "Starts on the date of your good-faith notice to repair or complaint to a housing agency."),
   ];
 }
 
