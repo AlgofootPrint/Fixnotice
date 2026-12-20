@@ -12,17 +12,17 @@
   {
    "id": "E1",
    "name": "e1-ceiling-peeling.jpg",
-   "sha256": "98e081924490bfdd8b890502fbf8ef92268172764d486ee4a2076d743066320b",
-   "bytes": 60062,
+   "sha256": "0797c48132c30d19d0d1ed27d9dab1b9ad64756869a3f0f8411b889fe73ff018",
+   "bytes": 88343,
    "takenAt": "2026-11-10T18:20",
    "dateSource": "sample manifest",
    "kind": "defect"
   },
   {
    "id": "E2",
-   "name": "e2-mold-band.jpg",
-   "sha256": "0ce522d64873d3bdb7d6408fcd0a621f0551c40061edfc35e9ec2d002790cd34",
-   "bytes": 209136,
+   "name": "e2-wall-mold.jpg",
+   "sha256": "16d22ab4cd0e997c70a94dc9be3ca0d64b40ed4062d185ba38b9ab3500dbaf2e",
+   "bytes": 165841,
    "takenAt": "2026-11-10T18:24",
    "dateSource": "sample manifest",
    "kind": "defect"
@@ -30,8 +30,8 @@
   {
    "id": "E3",
    "name": "e3-mouse-droppings.jpg",
-   "sha256": "ac52254d2b0d8d6fc9722695ba07b1eb1ba2e74daa12c3291ec6908c01891d5a",
-   "bytes": 259891,
+   "sha256": "cefaf8b85e71ef13911c1037ec18a8598a63619c6ab51ae2157846d0a60a093a",
+   "bytes": 145071,
    "takenAt": "2026-11-18T21:05",
    "dateSource": "sample manifest",
    "kind": "defect"
@@ -51,34 +51,45 @@
    "id": "F1",
    "fileId": "E1",
    "condition": "peeling_paint",
-   "observed": "A large irregular patch of white paint has peeled away across the middle of the surface, exposing a beige underlayer with scattered brownish-orange marks and a few small cracks.",
-   "where": null,
+   "observed": "Large areas of white paint on the ceiling are cracked, blistered and peeling away, exposing tan and beige patches of the surface beneath across much of the ceiling near the wall corner.",
+   "where": "ceiling",
    "severity": "moderate",
    "confidence": "high",
    "agreement": "agreed",
-   "secondLook": "A large patch of paint and plaster is flaking and peeling away from the wall, exposing the brownish layer underneath."
+   "secondLook": "The ceiling shows large areas of flaking, cracked and peeling paint/plaster with exposed patches underneath."
   },
   {
    "id": "F2",
    "fileId": "E2",
    "condition": "mold",
-   "observed": "A band of dark black speckled spots runs along the lower edge of a rough beige painted surface just above a white trim or ledge.",
-   "where": "wall near trim/ledge",
-   "severity": "moderate",
+   "observed": "Numerous dark grey and black circular mold spots and patches cover much of the white wall above a window, with visible condensation droplets on the surface.",
+   "where": "wall above window",
+   "severity": "severe",
    "confidence": "high",
    "agreement": "agreed",
-   "secondLook": "A band of dark black speckled spotting runs along the wall just above the trim/ledge, consistent with mold growth."
+   "secondLook": "The wall above the window is covered in dark, blotchy mold spots with condensation and peeling paint."
   },
   {
    "id": "F3",
-   "fileId": "E3",
-   "condition": "pests_rodents",
-   "observed": "Numerous small dark pellet-like droppings are scattered across the carpeted floor and along the base of the wall in the corner.",
-   "where": "carpeted floor in corner",
+   "fileId": "E2",
+   "condition": "peeling_paint",
+   "observed": "The paint along the top edge of the white window frame is cracked, blistered and peeling away in flakes.",
+   "where": "wall above window frame",
    "severity": "moderate",
    "confidence": "high",
    "agreement": "agreed",
-   "secondLook": "Numerous dark, elongated rodent droppings are scattered across the carpeted floor in the corner."
+   "secondLook": "The wall directly above the window frame shows flaking, cracked and lifting paint/plaster along the top edge, alongside heavy mold and condensation."
+  },
+  {
+   "id": "F4",
+   "fileId": "E3",
+   "condition": "pests_rodents",
+   "observed": "Dozens of small dark elongated droppings are scattered across the wooden cabinet floor beneath the sink plumbing.",
+   "where": "under-sink cabinet floor",
+   "severity": "moderate",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "Numerous dark, elongated rodent droppings are scattered across the under-sink cabinet floor."
   }
  ],
  "messages": [
@@ -187,8 +198,13 @@
    ],
    "provisions": [
     {
+     "id": "or-weather",
+     "why": "Mold and condensation above the window suggest the window or exterior wall is not keeping weather out.",
+     "chosenBy": "model"
+    },
+    {
      "id": "or-floors",
-     "why": "Black mold spots on the wall show the wall is not maintained in good repair.",
+     "why": "Mold covering much of the wall means the wall is not maintained in good repair.",
      "chosenBy": "model"
     }
    ],
@@ -197,7 +213,7 @@
   {
    "condition": "pests_rodents",
    "findingIds": [
-    "F3"
+    "F4"
    ],
    "exhibits": [
     "E3"
@@ -205,7 +221,7 @@
    "provisions": [
     {
      "id": "or-clean",
-     "why": "Droppings along the wall and carpet show rodents are present, so the unit is not free from rodents.",
+     "why": "Droppings under the sink show rodents are present, so the unit is not free from rodents as required.",
      "chosenBy": "model"
     }
    ],
@@ -214,15 +230,17 @@
   {
    "condition": "peeling_paint",
    "findingIds": [
-    "F1"
+    "F1",
+    "F3"
    ],
    "exhibits": [
-    "E1"
+    "E1",
+    "E2"
    ],
    "provisions": [
     {
      "id": "or-floors",
-     "why": "The peeling paint and cracks show the wall is not maintained in good repair as the provision requires.",
+     "why": "The photos show cracked, blistered, peeling ceiling paint, so the ceiling is not maintained in good repair.",
      "chosenBy": "model"
     }
    ],
@@ -276,11 +294,10 @@
   "subject": "Repair request for Apt 2 at 4827 N Albina Ave",
   "paragraphs": [
    "I am writing to formally request repairs to my apartment at 4827 N Albina Ave, Apt 2. I first reported these issues on November 10, 2026 and November 18, 2026, and they remain unresolved.",
-   "On November 10, 2026, I reported that the ceiling in the hallway is peeling and flaking and that black mold is spreading along the wall above the window. Exhibit E1 shows a large irregular patch of white paint peeled away across the middle of the surface, exposing a beige underlayer with scattered brownish-orange marks and a few small cracks. Exhibit E2 shows a band of dark black speckled spots along the lower edge of a rough beige painted surface just above a white trim or ledge. Under ORS 90.320(1)(h), floors, walls, ceilings, stairways and railings must be maintained in good repair.",
-   "On November 18, 2026, I reported seeing mouse droppings in the kitchen cabinets and under the sink. Exhibit E3 shows numerous small dark pellet-like droppings scattered across the carpeted floor and along the base of the wall in the corner. Under ORS 90.320(1)(f), the premises must be clean, sanitary and free from all accumulations of debris, filth, rubbish, garbage, rodents and vermin.",
-   "I recall that on November 10, 2026 you said, \"I'll send someone out next week to look at the ceiling.\" No one has come to address the ceiling, the mold, or the mice. On November 18, 2026 you replied that the mold is from me not opening the windows and the mice are from my food. I am asking you to address these conditions as repairs.",
-   "Please arrange for repairs to begin by December 27, 2026. Please also send me a written reply confirming what will be done and when.",
-   "I would like to resolve this directly and promptly, and I appreciate your attention to these requests."
+   "On November 10, 2026, I reported that the ceiling in the hallway is peeling and flaking and that black mold is spreading along the wall above the window. Photos show numerous dark grey and black circular mold spots and patches covering much of the white wall above the window, with visible condensation droplets on the surface (Exhibit E2). Photos also show large areas of white paint on the ceiling that are cracked, blistered and peeling away, exposing tan and beige patches beneath across much of the ceiling near the wall corner (Exhibit E1), and paint along the top edge of the white window frame that is cracked, blistered and peeling away in flakes (Exhibit E2). ORS 90.320(1)(a) requires \"Effective waterproofing and weather protection of roof and exterior walls, including windows and doors;\" and ORS 90.320(1)(h) requires \"Floors, walls, ceilings, stairways and railings maintained in good repair;\".",
+   "On November 18, 2026, I reported seeing mouse droppings in the kitchen cabinets and under the sink. A photo shows dozens of small dark elongated droppings scattered across the wooden cabinet floor beneath the sink plumbing (Exhibit E3). ORS 90.320(1)(f) requires the premises to be \"clean, sanitary and free from all accumulations of debris, filth, rubbish, garbage, rodents and vermin\".",
+   "You replied on November 10, 2026 that you would send someone out next week to look at the ceiling. On November 18, 2026, you stated that the mold is from me not opening the windows and that the mice are from my food. I am asking that these repairs be addressed.",
+   "Please arrange for repairs to begin by December 27, 2026. Please also send me a written reply confirming what will be done and when."
   ],
   "removed": []
  },
@@ -293,11 +310,11 @@
    "label": "look E1",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2828,
-   "promptTokens": 988,
-   "completionTokens": 80,
+   "ms": 2379,
+   "promptTokens": 1316,
+   "completionTokens": 82,
    "reasoningTokens": 0,
-   "costUsd": 0.00032586,
+   "costUsd": 0.00045186,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -307,14 +324,14 @@
   {
    "id": 2,
    "task": "look",
-   "label": "look E4",
+   "label": "look E2",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 3003,
-   "promptTokens": 1320,
-   "completionTokens": 257,
+   "ms": 2352,
+   "promptTokens": 1316,
+   "completionTokens": 126,
    "reasoningTokens": 0,
-   "costUsd": 0.00071586,
+   "costUsd": 0.0006825,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -324,14 +341,14 @@
   {
    "id": 3,
    "task": "look",
-   "label": "look E3",
+   "label": "look E4",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 3122,
-   "promptTokens": 1316,
-   "completionTokens": 76,
+   "ms": 2350,
+   "promptTokens": 1320,
+   "completionTokens": 257,
    "reasoningTokens": 0,
-   "costUsd": 0.0006075,
+   "costUsd": 0.00066882,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -341,14 +358,14 @@
   {
    "id": 4,
    "task": "look",
-   "label": "look E2",
+   "label": "look E3",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 3366,
-   "promptTokens": 1220,
-   "completionTokens": 74,
+   "ms": 2570,
+   "promptTokens": 1316,
+   "completionTokens": 70,
    "reasoningTokens": 0,
-   "costUsd": 0.00035682,
+   "costUsd": 0.00043386,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -361,11 +378,11 @@
    "label": "second look F1 (E1)",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1296,
-   "promptTokens": 594,
-   "completionTokens": 33,
+   "ms": 1070,
+   "promptTokens": 927,
+   "completionTokens": 30,
    "reasoningTokens": 0,
-   "costUsd": 0.00027225,
+   "costUsd": 0.00037425,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -378,11 +395,11 @@
    "label": "second look F2 (E2)",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1309,
-   "promptTokens": 832,
-   "completionTokens": 33,
+   "ms": 1466,
+   "promptTokens": 926,
+   "completionTokens": 29,
    "reasoningTokens": 0,
-   "costUsd": 0.00029241,
+   "costUsd": 0.00037384500000000004,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -392,14 +409,14 @@
   {
    "id": 7,
    "task": "verify",
-   "label": "second look F3 (E3)",
+   "label": "second look F3 (E2)",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1516,
+   "ms": 1612,
    "promptTokens": 930,
-   "completionTokens": 28,
+   "completionTokens": 38,
    "reasoningTokens": 0,
-   "costUsd": 0.00039075,
+   "costUsd": 0.00040574999999999997,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -408,11 +425,28 @@
   },
   {
    "id": 8,
+   "task": "verify",
+   "label": "second look F4 (E3)",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1790,
+   "promptTokens": 930,
+   "completionTokens": 27,
+   "reasoningTokens": 0,
+   "costUsd": 0.00038925,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 9,
    "task": "dates",
    "label": "date stamps E4",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2388,
+   "ms": 2468,
    "promptTokens": 846,
    "completionTokens": 31,
    "reasoningTokens": 0,
@@ -424,12 +458,12 @@
    "attempts": 1
   },
   {
-   "id": 9,
+   "id": 10,
    "task": "thread",
    "label": "thread",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 931,
+   "ms": 914,
    "promptTokens": 608,
    "completionTokens": 220,
    "reasoningTokens": 0,
@@ -441,33 +475,16 @@
    "attempts": 1
   },
   {
-   "id": 10,
+   "id": 11,
    "task": "law",
    "label": "law: pests_rodents",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
    "ms": 798,
-   "promptTokens": 245,
+   "promptTokens": 240,
    "completionTokens": 38,
    "reasoningTokens": 0,
-   "costUsd": 0.000148875,
-   "reasoning": "none",
-   "images": 0,
-   "notes": [],
-   "status": "ok",
-   "attempts": 1
-  },
-  {
-   "id": 11,
-   "task": "law",
-   "label": "law: peeling_paint",
-   "requestedModel": "auto",
-   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 898,
-   "promptTokens": 300,
-   "completionTokens": 35,
-   "reasoningTokens": 0,
-   "costUsd": 0.00015764999999999998,
+   "costUsd": 0.00013965,
    "reasoning": "none",
    "images": 0,
    "notes": [],
@@ -480,11 +497,11 @@
    "label": "law: mold",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 925,
+   "ms": 1021,
    "promptTokens": 337,
-   "completionTokens": 32,
+   "completionTokens": 61,
    "reasoningTokens": 0,
-   "costUsd": 0.000134685,
+   "costUsd": 0.00021052499999999998,
    "reasoning": "none",
    "images": 0,
    "notes": [],
@@ -493,15 +510,32 @@
   },
   {
    "id": 13,
+   "task": "law",
+   "label": "law: peeling_paint",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1023,
+   "promptTokens": 324,
+   "completionTokens": 38,
+   "reasoningTokens": 0,
+   "costUsd": 0.0001785,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 14,
    "task": "letter",
    "label": "letter",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1107,
-   "promptTokens": 995,
-   "completionTokens": 440,
+   "ms": 1095,
+   "promptTokens": 1063,
+   "completionTokens": 469,
    "reasoningTokens": 0,
-   "costUsd": 0.0009434549999999999,
+   "costUsd": 0.00101907,
    "reasoning": "none",
    "images": 0,
    "notes": [],
@@ -512,11 +546,11 @@
  "summary": {
   "mode": "live",
   "drill": null,
-  "wallMs": 8988,
-  "calls": 13,
+  "wallMs": 8226,
+  "calls": 14,
   "failedCalls": 0,
   "modelsServed": {
-   "deepseek-v4p1-flash-1214-ultrafast": 13
+   "deepseek-v4p1-flash-1214-ultrafast": 14
   },
   "recordedLive": null
  }

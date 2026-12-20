@@ -12,8 +12,8 @@
   {
    "id": "E1",
    "name": "e1-ceiling-mold.jpg",
-   "sha256": "8bae148ffe1c91b289ffa6e806d73cd24e90ee6380f847153fee397abec2104b",
-   "bytes": 238484,
+   "sha256": "fdde244e4d7463a676e8de0f0319f14d0c8021e196d64f52c721417a73405c9c",
+   "bytes": 145460,
    "takenAt": "2026-12-01T20:15",
    "dateSource": "sample manifest",
    "kind": "defect"
@@ -21,17 +21,17 @@
   {
    "id": "E2",
    "name": "e2-broken-window.jpg",
-   "sha256": "9a97a346cfa2928a22b9d0b60c625e1b66fb99bcc41b729a3f72a47536c521de",
-   "bytes": 206930,
+   "sha256": "770b1cc5eb2ef1e938b335b29cfd605de6b8581ff01ec9c9c6babbd622bc2bb6",
+   "bytes": 126351,
    "takenAt": "2026-12-01T20:18",
    "dateSource": "sample manifest",
    "kind": "defect"
   },
   {
    "id": "E3",
-   "name": "e3-bathroom-mold.jpg",
-   "sha256": "2c59cd0744282ba3400baa4ff0de606afc1dc501f4bdea01c60acee2275d0207",
-   "bytes": 98779,
+   "name": "e3-water-stain.jpg",
+   "sha256": "9e2b0f5592a5286f1e76d7370483ad1d7dd17a86076e0dea51be511ae2babda2",
+   "bytes": 76148,
    "takenAt": "2026-12-03T08:40",
    "dateSource": "sample manifest",
    "kind": "defect"
@@ -51,34 +51,45 @@
    "id": "F1",
    "fileId": "E1",
    "condition": "mold",
-   "observed": "Extensive dark brown and black speckled staining covers much of the white ceiling and the upper wall band above the windows, with the heaviest concentration around the ceiling fan and along the wall-ceiling junction.",
-   "where": "ceiling and upper walls",
+   "observed": "Numerous dark black and grey mold patches are scattered across the white ceiling around a long fluorescent light fixture, with the heaviest clusters on the left side and above the fixture.",
+   "where": "ceiling",
    "severity": "severe",
    "confidence": "high",
    "agreement": "agreed",
-   "secondLook": "The ceiling and upper walls are covered in extensive dark speckled and blotchy staining consistent with mold growth."
+   "secondLook": "Dark black and grey mold patches are clearly visible spreading across the ceiling around the light fixture, along with peeling paint."
   },
   {
    "id": "F2",
+   "fileId": "E1",
+   "condition": "peeling_paint",
+   "observed": "The paint on the ceiling and along the upper wall edge is cracked, flaking and peeling away in several areas, exposing the surface beneath.",
+   "where": "ceiling",
+   "severity": "moderate",
+   "confidence": "high",
+   "agreement": "agreed",
+   "secondLook": "The ceiling around the light fixture shows flaking, cracked and peeling paint/plaster with exposed patches, along with dark mold staining."
+  },
+  {
+   "id": "F3",
    "fileId": "E2",
    "condition": "broken_window_or_door",
-   "observed": "A large oval hole is broken through the glass pane of a white-framed window, with long cracks radiating outward across the remaining glass.",
+   "observed": "The lower-left pane of a white-framed window has a large jagged hole in the center with cracks radiating outward across the glass.",
    "where": "window",
    "severity": "severe",
    "confidence": "high",
    "agreement": "agreed",
-   "secondLook": "The window pane has a large jagged hole with radiating cracks, clearly showing it is broken."
+   "secondLook": "The lower-left window pane has a large hole with radiating cracks, clearly showing a broken window."
   },
   {
-   "id": "F3",
+   "id": "F4",
    "fileId": "E3",
-   "condition": "mold",
-   "observed": "Dark grey and black staining covers the lower portion of the white wall tiles and the grout lines along the bottom edge, heaviest in the right corner where the wall meets the adjacent surface.",
-   "where": "bathroom wall tiles",
+   "condition": "water_leak",
+   "observed": "A large irregular tan-brown water stain with darker ring outlines and raised blistered paint covers the ceiling and continues down the adjoining wall corner.",
+   "where": "ceiling and upper wall corner",
    "severity": "moderate",
    "confidence": "high",
    "agreement": "agreed",
-   "secondLook": "Dark black and grey mold-like staining is plainly visible along the bottom of the wall tiles and in the corner grout lines."
+   "secondLook": "The ceiling and upper wall corner show a large brown water stain with tide rings, blistering and bubbling paint, and a crack at the corner, which are clear signs of water damage."
   }
  ],
  "messages": [
@@ -135,7 +146,7 @@
    "conditions": [
     "no_hot_water"
    ],
-   "quote": "the water heater stopped working on Sunday. There is no hot water at all"
+   "quote": "the water heater stopped working on Sunday. There is no hot water at all, the shower is ice cold."
   },
   {
    "messageId": "M2",
@@ -144,7 +155,7 @@
     "mold",
     "broken_window_or_door"
    ],
-   "quote": "the ceiling in the hallway is covered in black mold and the window in the bedroom is cracked"
+   "quote": "the ceiling in the hallway is covered in black mold and the window in the bedroom is cracked and letting air in."
   },
   {
    "messageId": "M3",
@@ -159,7 +170,7 @@
     "no_hot_water",
     "mold"
    ],
-   "quote": "Still no hot water and nobody has come. The mold is spreading across the ceiling."
+   "quote": "Still no hot water and nobody has come. The mold is spreading across the ceiling. I need this fixed."
   },
   {
    "messageId": "M5",
@@ -177,19 +188,34 @@
  },
  "issues": [
   {
-   "condition": "mold",
+   "condition": "water_leak",
    "findingIds": [
-    "F1",
-    "F3"
+    "F4"
    ],
    "exhibits": [
-    "E1",
     "E3"
    ],
    "provisions": [
     {
      "id": "tx-health-safety",
-     "why": "Extensive mold on ceiling, walls and tiles can materially affect an ordinary tenant's physical health or safety.",
+     "why": "A large ceiling and wall water stain with blistered paint can materially affect an ordinary tenant's health or safety.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": null
+  },
+  {
+   "condition": "mold",
+   "findingIds": [
+    "F1"
+   ],
+   "exhibits": [
+    "E1"
+   ],
+   "provisions": [
+    {
+     "id": "tx-health-safety",
+     "why": "Black mold patches across the ceiling can materially affect an ordinary tenant's physical health or safety.",
      "chosenBy": "model"
     }
    ],
@@ -198,7 +224,7 @@
   {
    "condition": "broken_window_or_door",
    "findingIds": [
-    "F2"
+    "F3"
    ],
    "exhibits": [
     "E2"
@@ -206,11 +232,28 @@
    "provisions": [
     {
      "id": "tx-health-safety",
-     "why": "A hole and cracked glass leave the window open to weather, intruders, and injury, which materially affects an ordinary tenant's physical health and safety.",
+     "why": "A large jagged hole in a window pane can let in weather and intruders, affecting an ordinary tenant's health or safety.",
      "chosenBy": "model"
     }
    ],
    "noticedOn": "2026-12-01"
+  },
+  {
+   "condition": "peeling_paint",
+   "findingIds": [
+    "F2"
+   ],
+   "exhibits": [
+    "E1"
+   ],
+   "provisions": [
+    {
+     "id": "tx-health-safety",
+     "why": "Cracked, flaking paint exposing the surface beneath can materially affect an ordinary tenant's physical health or safety.",
+     "chosenBy": "model"
+    }
+   ],
+   "noticedOn": null
   }
  ],
  "clocks": [
@@ -244,14 +287,14 @@
  "heat": [],
  "weather": null,
  "letter": {
-  "subject": "Repair request for mold and broken window at 6410 Antoine Dr, Apt 14",
+  "subject": "Repair request for 6410 Antoine Dr, Apt 14",
   "paragraphs": [
-   "I am writing to request repairs to my apartment at 6410 Antoine Dr, Apt 14, Houston, TX 77091. I first reported these problems to you on December 1, 2026, and I am asking that repairs begin by December 27, 2026.",
-   "On December 1, 2026, I reported that the ceiling in the hallway is covered in black mold and that the window in the bedroom is cracked. I also reported that the water heater stopped working on Sunday and that there is no hot water at all. You replied that day that you would get someone out there this week.",
-   "The mold is still present and spreading. As shown in Exhibit E1, extensive dark brown and black speckled staining covers much of the white ceiling and the upper wall band above the windows, with the heaviest concentration around the ceiling fan and along the wall-ceiling junction. As shown in Exhibit E3, dark grey and black staining covers the lower portion of the white wall tiles and the grout lines along the bottom edge, heaviest in the right corner where the wall meets the adjacent surface. This condition materially affects the physical health or safety of an ordinary tenant under Tex. Prop. Code § 92.052(a)(3)(A).",
-   "The bedroom window is also still broken. As shown in Exhibit E2, a large oval hole is broken through the glass pane of the white-framed window, with long cracks radiating outward across the remaining glass. This condition materially affects the physical health or safety of an ordinary tenant under Tex. Prop. Code § 92.052(a)(3)(A).",
-   "On December 5, 2026, I wrote to you that there was still no hot water and nobody had come, and that the mold was spreading across the ceiling. You replied that the mold was from me not running the fan and that the window was fine when I moved in. I am asking you to address the mold and the broken window regardless of those comments.",
-   "Please arrange for repairs to begin by December 27, 2026, and please send me a written reply confirming what will be done and when."
+   "I am writing to formally request repairs at my apartment, 6410 Antoine Dr, Apt 14, Houston, TX 77091. I first reported the mold and the cracked bedroom window on December 1, 2026, and I reported again on December 5, 2026 that the mold was spreading and no one had come.",
+   "The ceiling in the hallway is covered in black mold. Exhibit E1 shows numerous dark black and grey mold patches scattered across the white ceiling around the long fluorescent light fixture, with the heaviest clusters on the left side and above the fixture. The same exhibit shows paint on the ceiling and along the upper wall edge that is cracked, flaking and peeling away in several areas, exposing the surface beneath.",
+   "There is also water damage. Exhibit E3 shows a large irregular tan-brown water stain with darker ring outlines and raised blistered paint covering the ceiling and continuing down the adjoining wall corner.",
+   "The lower-left pane of the white-framed bedroom window has a large jagged hole in the center with cracks radiating outward across the glass, as shown in Exhibit E2.",
+   "These conditions materially affect the physical health or safety of an ordinary tenant under Tex. Prop. Code § 92.052(a)(3)(A).",
+   "On December 1, 2026 you told me, \"I'll get someone out there this week.\" On December 5, 2026 you said the mold was from me not running the fan and that the window was fine when I moved in. I am asking that repairs begin by December 27, 2026. Please send me a written reply confirming what will be done and when."
   ],
   "removed": []
  },
@@ -261,14 +304,14 @@
   {
    "id": 1,
    "task": "look",
-   "label": "look E3",
+   "label": "look E1",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2239,
-   "promptTokens": 931,
-   "completionTokens": 84,
+   "ms": 2016,
+   "promptTokens": 1315,
+   "completionTokens": 135,
    "reasoningTokens": 0,
-   "costUsd": 0.000263445,
+   "costUsd": 0.000530985,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -278,10 +321,27 @@
   {
    "id": 2,
    "task": "look",
+   "label": "look E3",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1926,
+   "promptTokens": 1315,
+   "completionTokens": 75,
+   "reasoningTokens": 0,
+   "costUsd": 0.00044098499999999997,
+   "reasoning": "none",
+   "images": 1,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 3,
+   "task": "look",
    "label": "look E4",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2247,
+   "ms": 1924,
    "promptTokens": 1319,
    "completionTokens": 228,
    "reasoningTokens": 0,
@@ -293,33 +353,16 @@
    "attempts": 1
   },
   {
-   "id": 3,
+   "id": 4,
    "task": "look",
    "label": "look E2",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2421,
-   "promptTokens": 1323,
+   "ms": 1994,
+   "promptTokens": 1315,
    "completionTokens": 73,
    "reasoningTokens": 0,
-   "costUsd": 0.000393945,
-   "reasoning": "none",
-   "images": 1,
-   "notes": [],
-   "status": "ok",
-   "attempts": 1
-  },
-  {
-   "id": 4,
-   "task": "look",
-   "label": "look E1",
-   "requestedModel": "auto",
-   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2845,
-   "promptTokens": 1315,
-   "completionTokens": 87,
-   "reasoningTokens": 0,
-   "costUsd": 0.0006236249999999999,
+   "costUsd": 0.000437985,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -329,14 +372,14 @@
   {
    "id": 5,
    "task": "verify",
-   "label": "second look F3 (E3)",
+   "label": "second look F2 (E1)",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1131,
-   "promptTokens": 542,
-   "completionTokens": 34,
+   "ms": 1191,
+   "promptTokens": 927,
+   "completionTokens": 36,
    "reasoningTokens": 0,
-   "costUsd": 0.00023513999999999997,
+   "costUsd": 0.000379575,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -346,14 +389,14 @@
   {
    "id": 6,
    "task": "verify",
-   "label": "second look F1 (E1)",
+   "label": "second look F3 (E2)",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1325,
-   "promptTokens": 927,
-   "completionTokens": 30,
+   "ms": 1221,
+   "promptTokens": 926,
+   "completionTokens": 28,
    "reasoningTokens": 0,
-   "costUsd": 0.00032353499999999996,
+   "costUsd": 0.000372345,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -363,14 +406,14 @@
   {
    "id": 7,
    "task": "verify",
-   "label": "second look F2 (E2)",
+   "label": "second look F4 (E3)",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1705,
-   "promptTokens": 934,
-   "completionTokens": 28,
+   "ms": 2102,
+   "promptTokens": 931,
+   "completionTokens": 46,
    "reasoningTokens": 0,
-   "costUsd": 0.00037534499999999996,
+   "costUsd": 0.00040122,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -379,15 +422,15 @@
   },
   {
    "id": 8,
-   "task": "dates",
-   "label": "date stamps E4",
+   "task": "verify",
+   "label": "second look F1 (E1)",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 2077,
-   "promptTokens": 846,
-   "completionTokens": 31,
+   "ms": 2121,
+   "promptTokens": 924,
+   "completionTokens": 32,
    "reasoningTokens": 0,
-   "costUsd": 0.00036375,
+   "costUsd": 0.00037538999999999997,
    "reasoning": "none",
    "images": 1,
    "notes": [],
@@ -396,32 +439,32 @@
   },
   {
    "id": 9,
-   "task": "thread",
-   "label": "thread",
+   "task": "dates",
+   "label": "date stamps E4",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 929,
-   "promptTokens": 574,
-   "completionTokens": 206,
+   "ms": 2308,
+   "promptTokens": 846,
+   "completionTokens": 31,
    "reasoningTokens": 0,
-   "costUsd": 0.00052425,
+   "costUsd": 0.000326265,
    "reasoning": "none",
-   "images": 0,
+   "images": 1,
    "notes": [],
    "status": "ok",
    "attempts": 1
   },
   {
    "id": 10,
-   "task": "law",
-   "label": "law: broken_window_or_door",
+   "task": "thread",
+   "label": "thread",
    "requestedModel": "auto",
-   "servedModel": "glm-5p3",
-   "ms": 1134,
-   "promptTokens": 292,
-   "completionTokens": 47,
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1193,
+   "promptTokens": 583,
+   "completionTokens": 221,
    "reasoningTokens": 0,
-   "costUsd": 0.0006156,
+   "costUsd": 0.0005501249999999999,
    "reasoning": "none",
    "images": 0,
    "notes": [],
@@ -431,14 +474,14 @@
   {
    "id": 11,
    "task": "law",
-   "label": "law: mold",
+   "label": "law: broken_window_or_door",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1178,
-   "promptTokens": 354,
-   "completionTokens": 38,
+   "ms": 1157,
+   "promptTokens": 306,
+   "completionTokens": 44,
    "reasoningTokens": 0,
-   "costUsd": 0.0001824,
+   "costUsd": 0.00017339999999999999,
    "reasoning": "none",
    "images": 0,
    "notes": [],
@@ -447,15 +490,66 @@
   },
   {
    "id": 12,
+   "task": "law",
+   "label": "law: peeling_paint",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1160,
+   "promptTokens": 307,
+   "completionTokens": 40,
+   "reasoningTokens": 0,
+   "costUsd": 0.000163365,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 13,
+   "task": "law",
+   "label": "law: mold",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1164,
+   "promptTokens": 309,
+   "completionTokens": 35,
+   "reasoningTokens": 0,
+   "costUsd": 0.00015735,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 14,
+   "task": "law",
+   "label": "law: water_leak",
+   "requestedModel": "auto",
+   "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+   "ms": 1163,
+   "promptTokens": 306,
+   "completionTokens": 39,
+   "reasoningTokens": 0,
+   "costUsd": 0.0001659,
+   "reasoning": "none",
+   "images": 0,
+   "notes": [],
+   "status": "ok",
+   "attempts": 1
+  },
+  {
+   "id": 15,
    "task": "letter",
    "label": "letter",
    "requestedModel": "auto",
    "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
-   "ms": 1166,
-   "promptTokens": 893,
-   "completionTokens": 467,
+   "ms": 1423,
+   "promptTokens": 1118,
+   "completionTokens": 363,
    "reasoningTokens": 0,
-   "costUsd": 0.0010353749999999998,
+   "costUsd": 0.00096375,
    "reasoning": "none",
    "images": 0,
    "notes": [],
@@ -466,12 +560,11 @@
  "summary": {
   "mode": "live",
   "drill": null,
-  "wallMs": 8327,
-  "calls": 12,
+  "wallMs": 8300,
+  "calls": 15,
   "failedCalls": 0,
   "modelsServed": {
-   "deepseek-v4p1-flash-1214-ultrafast": 11,
-   "glm-5p3": 1
+   "deepseek-v4p1-flash-1214-ultrafast": 15
   },
   "recordedLive": null
  }

@@ -2,7 +2,7 @@
 
 ## Sample photos
 
-The sample cases are fictional. Their photos are real images of housing damage from Wikimedia Commons, used under their licences. They do not show the fictional tenants' homes. Each was resized to at most 1280 px on the longest side; nothing else was changed.
+The sample cases are fictional. The Los Angeles and New York City photos are real images of housing damage from Wikimedia Commons, used under their licences; the Portland and Houston photos are AI-generated illustrations. None of them shows the fictional tenants' homes. Each was resized to at most 1280 px on the longest side; nothing else was changed.
 
 | File | Original | Author | Licence |
 | --- | --- | --- | --- |
@@ -13,14 +13,12 @@ The sample cases are fictional. Their photos are real images of housing damage f
 | `public/samples/la/e5-ceiling-peeling.jpg` | [Ceiling sheetrock damaged by water so paint was peeling](https://commons.wikimedia.org/wiki/File:Ceiling_sheetrock_damaged_by_water_so_paint_was_peeling.jpg) | Tomwsulcer | CC0 |
 | `public/samples/nyc/e1-bathroom-mold.jpg` | [Black Indoor Mold](https://commons.wikimedia.org/wiki/File:Black_Indoor_Mold.jpg) | Couch-scratching-cats | Public domain |
 | `public/samples/nyc/e2-pest-hole.jpg` | [Cockroach access hole](https://commons.wikimedia.org/wiki/File:Cockroach_access_hole.jpg) | Downtowngal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `public/samples/pdx/e1-ceiling-peeling.jpg` | same photo as `la/e5-ceiling-peeling.jpg` (Tomwsulcer, CC0) | Tomwsulcer | CC0 |
-| `public/samples/pdx/e2-mold-band.jpg` | same photo as `la/e2-mold-band.jpg` (Tony Webster, CC BY-SA 2.0) | Tony Webster | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| `public/samples/pdx/e3-mouse-droppings.jpg` | same photo as `la/e4-mouse-droppings.jpg` (NY State IPM Program at Cornell University, CC BY 2.0) | NY State IPM Program at Cornell University | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| `public/samples/hou/e1-ceiling-mold.jpg` | same photo as `la/e1-ceiling-mold.jpg` (Infrogmation of New Orleans, CC BY 3.0) | Infrogmation of New Orleans | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| `public/samples/hou/e2-broken-window.jpg` | same photo as `la/e3-broken-window.jpg` (Syced, CC0) | Syced | CC0 |
-| `public/samples/hou/e3-bathroom-mold.jpg` | same photo as `nyc/e1-bathroom-mold.jpg` (Couch-scratching-cats, public domain) | Couch-scratching-cats | Public domain |
 
 The resized copies of the CC BY-SA images are shared under the same licence.
+
+## AI-generated sample photos
+
+The Portland and Houston samples use illustrations generated for this project with AI (Higgsfield, Seedream 5.5), not photographs of a real home: `public/samples/pdx/e1-ceiling-peeling.jpg`, `e2-wall-mold.jpg`, `e3-mouse-droppings.jpg` and `public/samples/hou/e1-ceiling-mold.jpg`, `e2-broken-window.jpg`, `e3-water-stain.jpg`. Each was resized to 1280 px wide and saved as JPEG.
 
 ## Sample message screenshots
 

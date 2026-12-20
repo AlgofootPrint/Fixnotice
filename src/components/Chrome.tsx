@@ -43,7 +43,7 @@ export function Footer() {
         Tenantable is not a law firm and this is not legal advice. Statute text: California Civil Code and Health &amp; Safety Code, New York Real Property Law, and the NYC Housing Maintenance Code, retrieved December 19, 2026; check the current text before relying on it.
       </p>
       <p>
-        Sample cases are fictional; their photos are open-licence images from Wikimedia Commons (credits in <code>CREDITS.md</code>). Built on Fireworks Nexus.
+        Sample cases are fictional; their photos are open-licence images from Wikimedia Commons or AI-generated illustrations (credits in <code>CREDITS.md</code>). Built on Fireworks Nexus.
       </p>
     </footer>
   );

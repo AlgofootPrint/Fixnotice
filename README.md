@@ -41,7 +41,9 @@ Three pages: **Home** (`/`) with the folder and the four recorded samples, **Bui
 - **Los Angeles (California):** leak, mold, broken window and mice; seven images.
 - **New York City:** no heat, mold and peeling paint; a 7-reading heat log and three images.
 - **Portland (Oregon):** peeling ceiling, mold and mice; four images.
-- **Houston (Texas):** ceiling mold and a broken window; the thread also reports no hot water, which stays a notice in the thread because no photo shows it; four images.
+- **Houston (Texas):** ceiling mold, a broken window and a water-stained ceiling; the thread also reports no hot water, which stays a notice in the thread because no photo shows it; four images.
+
+Los Angeles and New York City use open-licence photos from Wikimedia Commons; Portland and Houston use AI-generated illustrations. Both are labelled as such in the app and in CREDITS.md.
 
 To run live, put a Fireworks API key in `.env` (see `.env.example`), or paste one into the page; a pasted key is sent with that request only and never stored. **Build your own** takes up to 12 photos and screenshots.
 
@@ -92,8 +94,8 @@ The four samples, recorded live (`data/results/`):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Los Angeles (CA) | 7 | 5/5 | 6 | 4 | 20 | 10.1 s | $0.008 |
 | New York City | 3 + heat log | 2/3 (1 held) | 3 | 3 | 11 | 11.6 s | $0.005 |
-| Portland (OR) | 4 | 3/3 | 5 | 3 | 13 | 9.0 s | $0.005 |
-| Houston (TX) | 4 | 3/3 | 5 | 2 | 12 | 8.3 s | $0.006 |
+| Portland (OR) | 4 | 4/4 | 5 | 3 | 14 | 8.2 s | $0.006 |
+| Houston (TX) | 4 | 4/4 | 5 | 4 | 15 | 8.3 s | $0.006 |
 
 `npm run verify` passes 80/80 checks:
 
@@ -139,7 +141,7 @@ src/components/ui/tenantable-kit.tsx           shared motion pieces, logo mark, 
 ## Credits and build disclosure
 
 - Built during the Fireworks Ultra-fast Buildathon (Dec 14–20, 2026). All code in this repository was written during the build week.
-- Sample photos are open-licence images from Wikimedia Commons (some are reused across samples), and the sample message screenshots are fictional; see [CREDITS.md](CREDITS.md).
+- Sample photos are open-licence images from Wikimedia Commons (Los Angeles, New York City) or AI-generated illustrations made with Higgsfield/Seedream (Portland, Houston), and the sample message screenshots are fictional; see [CREDITS.md](CREDITS.md).
 - Statute text: California.Public.Law and NewYork.Public.Law mirrors, the NYC Housing Maintenance Code PDF, Oregon.Public.Law and Texas.Public.Law mirrors; official source links are recorded on every section in `data/law/`.
 - Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
 - Libraries: Next.js and React (MIT), exifr (MIT), unpdf (MIT), Vitest (MIT), Tailwind CSS (MIT), motion (MIT), lucide-react (ISC).

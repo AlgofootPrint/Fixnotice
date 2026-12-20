@@ -126,7 +126,7 @@ export function CaseFile({ result: r, images, sample = false }: { result: CaseRe
         </dl>
         <p className="disclaimer">
           Not legal advice. This file organizes your evidence and quotes the law; it does not decide your case.
-          {sample && " Sample case: the names, address and messages are fictional; the photos are open-licence images from Wikimedia Commons."}
+          {sample && " Sample case: the names, address and messages are fictional; the photos are open-licence images from Wikimedia Commons or AI-generated illustrations."}
         </p>
       </motion.header>
 
