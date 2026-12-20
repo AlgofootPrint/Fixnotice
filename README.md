@@ -34,7 +34,7 @@ npm install
 npm run dev            # http://localhost:3000
 ```
 
-Three pages: **Home** (`/`) with the folder and the four recorded samples, **Build your own** (`/build`) for your own photos and screenshots, and **How it works** (`/judges`).
+Three pages: **Home** (`/`) with the folder and the four recorded samples, **Build your own** (`/build`) for your own photos and screenshots, and **For judges** (`/judges`): how it works, the recorded results, the failure drills, limits, and a Try it yourself panel where you can drop in photos and run the live pipeline.
 
 **Open a sample case** replays a recorded live run, so no key is needed and the result is the same every time. There are four samples:
 

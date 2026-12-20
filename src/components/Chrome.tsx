@@ -30,7 +30,7 @@ export function Chrome({ current }: { current: "case" | "build" | "judges" }) {
           <span className="max-sm:sr-only">Home</span>
         </Link>
         <Link href="/build" aria-current={current === "build" ? "page" : undefined}>Build your own</Link>
-        <Link href="/judges" aria-current={current === "judges" ? "page" : undefined}>How it works</Link>
+        <Link href="/judges" aria-current={current === "judges" ? "page" : undefined}>For judges</Link>
       </nav>
     </header>
   );
