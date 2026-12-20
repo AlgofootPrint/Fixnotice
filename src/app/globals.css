@@ -633,3 +633,20 @@ main.home { padding: 0 0 0; max-width: none; }
 .lab-examples-chat { margin-top: 6px; }
 .lab-example-grid-chat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .lab-example-chat-img { aspect-ratio: 4 / 3; object-position: top; }
+
+/* ---------- exhibit lightbox: click an image to see it larger ---------- */
+.zoomable { display: block; position: relative; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px; }
+.zoomable img { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s; }
+.zoomable:hover img { transform: scale(1.03); }
+.zoomable:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.evidence .zoomable { border-radius: 12px; }
+.dispute .zoomable { border-radius: 14px; }
+@media (hover: none) { .zoomable:hover img { transform: none; } }
+.lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: clamp(16px, 4vw, 48px); background: rgba(10, 16, 22, 0.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: zoom-out; }
+.lightbox-card { margin: 0; display: grid; gap: 12px; max-width: min(92vw, 1080px); cursor: default; }
+.lightbox-card img { display: block; max-width: 100%; max-height: 78vh; width: auto; height: auto; margin: 0 auto; border-radius: 16px; background: #0c1218; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.lightbox-card figcaption { display: grid; gap: 2px; color: rgba(243, 247, 248, 0.82); font-size: 14px; line-height: 1.45; max-width: 72ch; }
+.lightbox-card figcaption b { font-size: 13px; letter-spacing: 0.02em; color: #fff; }
+.lightbox-x { position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255, 255, 255, 0.16); color: #fff; cursor: pointer; transition: background-color 0.2s; }
+.lightbox-x:hover { background: rgba(255, 255, 255, 0.28); }
+.lightbox-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

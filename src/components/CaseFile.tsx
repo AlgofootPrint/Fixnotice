@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import { CalendarClock, Clock, Cpu, FileText, Fingerprint, Inbox, ListChecks, MessageSquare, Scale, Thermometer, Wrench } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { CalendarClock, Clock, Cpu, FileText, Fingerprint, Inbox, ListChecks, MessageSquare, Scale, Thermometer, Wrench, X } from "lucide-react";
 import { daysBetween } from "@/lib/clocks";
 import { CONDITION_LABEL, PACKS, PROVISIONS } from "@/lib/packs";
 import type { CaseResult, Finding, Message, ThreadFact } from "@/lib/types";
@@ -37,6 +37,9 @@ export function CaseFile({ result: r, images, sample = false }: { result: CaseRe
   const pack = PACKS[r.pack];
   const address = r.tenant.address.replace(/\s*\(fictional\)\s*$/i, "");
   const [copied, setCopied] = useState(false);
+  const [zoom, setZoom] = useState<{ src: string; title: string; caption: string } | null>(null);
+  const onZoom = useCallback((z: { src: string; title: string; caption: string }) => setZoom(z), []);
+  const closeZoom = useCallback(() => setZoom(null), []);
   const findingsBy = (ids: string[]) => ids.map((id) => r.findings.find((f) => f.id === id)!).filter(Boolean);
   const disputed = r.findings.filter((f) => f.agreement === "disputed");
   const noticeMsg = r.firstNotice ? r.messages.find((m) => m.id === r.firstNotice!.messageId) : null;
@@ -194,7 +197,7 @@ export function CaseFile({ result: r, images, sample = false }: { result: CaseRe
               <h3>{CONDITION_LABEL[i.condition]}</h3>
               {i.noticedOn ? <p className="noticed">You reported it on {longDate(i.noticedOn)}</p> : <p className="noticed none">Not yet mentioned in a message to the landlord</p>}
               {findingsBy(i.findingIds).map((f) => (
-                <FindingCard key={f.id} f={f} src={images[f.fileId]} />
+                <FindingCard key={f.id} f={f} src={images[f.fileId]} onZoom={onZoom} />
               ))}
               {i.heatLog && <p className="heatref">Evidence: your heat log, {heatFails} reading{heatFails === 1 ? "" : "s"} below the minimum (section {num("heat")}).</p>}
             </div>
@@ -321,8 +324,12 @@ export function CaseFile({ result: r, images, sample = false }: { result: CaseRe
         {disputed.length === 0 && r.rejected.length === 0 && <p className="empty">Nothing was held back in this case.</p>}
         {disputed.map((f) => (
           <div key={f.id} className="dispute">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {images[f.fileId] && <img src={images[f.fileId]} alt={`Exhibit ${f.fileId}`} />}
+            {images[f.fileId] && (
+              <button type="button" className="zoomable" onClick={() => onZoom({ src: images[f.fileId], title: f.fileId, caption: `${CONDITION_LABEL[f.condition]}: ${f.observed}` })} aria-label={`View exhibit ${f.fileId} larger`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={images[f.fileId]} alt={`Exhibit ${f.fileId}`} />
+              </button>
+            )}
             <div>
               <h3>{CONDITION_LABEL[f.condition]} <Sticker id={f.fileId} small /></h3>
               <p><b>First look:</b> {f.observed}</p>
@@ -360,8 +367,12 @@ export function CaseFile({ result: r, images, sample = false }: { result: CaseRe
             {r.exhibits.map((e) => (
               <tr key={e.id}>
                 <td>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {images[e.id] && <img src={images[e.id]} alt="" />}
+                  {images[e.id] && (
+                    <button type="button" className="zoomable" onClick={() => onZoom({ src: images[e.id], title: e.id, caption: `${e.name} · ${e.kind.replace(/_/g, " ")} · taken ${shortStamp(e.takenAt)} (from ${e.dateSource})` })} aria-label={`View exhibit ${e.id} larger`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={images[e.id]} alt="" />
+                    </button>
+                  )}
                   <Sticker id={e.id} small />
                 </td>
                 <td>
@@ -423,7 +434,52 @@ export function CaseFile({ result: r, images, sample = false }: { result: CaseRe
           </table>
         </div>
       </section>
+      <AnimatePresence>
+        {zoom && <Lightbox key="zoom" src={zoom.src} title={zoom.title} caption={zoom.caption} onClose={closeZoom} />}
+      </AnimatePresence>
     </article>
+  );
+}
+
+/** The larger view of an exhibit: click the backdrop, the close button or press Escape to go back. */
+function Lightbox({ src, title, caption, onClose }: { src: string; title: string; caption: string; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const back = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    closeRef.current?.focus();
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      back?.focus();
+    };
+  }, [onClose]);
+  return (
+    <motion.div
+      className="lightbox no-print"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Exhibit ${title}, larger view`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.18 } }}
+      transition={{ duration: 0.22 }}
+      onClick={onClose}
+    >
+      <motion.figure className="lightbox-card" initial={{ opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: 8, transition: { duration: 0.16 } }} transition={{ duration: 0.4, ease: EXPO }} onClick={(e) => e.stopPropagation()}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={caption} />
+        <figcaption>
+          <b>Exhibit {title}</b>
+          <span>{caption}</span>
+        </figcaption>
+      </motion.figure>
+      <button ref={closeRef} type="button" className="lightbox-x" onClick={onClose} aria-label="Close the larger image">
+        <X size={20} aria-hidden="true" />
+      </button>
+    </motion.div>
   );
 }
 
@@ -437,12 +493,16 @@ function SheetHead({ id, label }: { id: string; num?: number; label: string }) {
   );
 }
 
-function FindingCard({ f, src }: { f: Finding; src?: string }) {
+function FindingCard({ f, src, onZoom }: { f: Finding; src?: string; onZoom: (z: { src: string; title: string; caption: string }) => void }) {
   return (
     <figure className="finding">
       <div className="finding-img">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {src && <img src={src} alt={`Exhibit ${f.fileId}: ${f.observed}`} />}
+        {src && (
+          <button type="button" className="zoomable" onClick={() => onZoom({ src, title: f.fileId, caption: f.observed })} aria-label={`View exhibit ${f.fileId} larger`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={`Exhibit ${f.fileId}: ${f.observed}`} />
+          </button>
+        )}
         <Sticker id={f.fileId} />
       </div>
       <figcaption>
