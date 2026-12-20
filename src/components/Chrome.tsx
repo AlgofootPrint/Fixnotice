@@ -14,7 +14,7 @@ export function Chrome({ current }: { current: "case" | "build" | "judges" }) {
     if (pathname === "/") {
       e.preventDefault();
       window.dispatchEvent(new CustomEvent(HOME_EVENT));
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     }
   };
   return (
