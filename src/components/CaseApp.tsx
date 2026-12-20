@@ -12,7 +12,7 @@ import { CaseFile } from "./CaseFile";
 import { HOME_EVENT } from "./Chrome";
 import { Sticker } from "./Bits";
 import { FrostedFolderLookbook, type FolderSheet } from "./ui/frosted-folder-lookbook";
-import { EXPO, Land } from "./ui/tenantable-kit";
+import { EXPO, Land } from "./ui/fixnotice-kit";
 
 type Status = { serverKey: boolean; recordings: Record<string, { createdAt: string; exchanges: number; live: { wallMs: number; calls: number; costUsd: number | null } | null } | null>; drills: Record<string, string> };
 type Phase = "intake" | "running" | "done";
@@ -217,7 +217,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
           <p className="kicker">Build your own</p>
           <h1>Your photos and texts, filed as a repair case.</h1>
           <p className="lede">
-            Upload photos of what is broken and screenshots of your landlord&apos;s replies. Tenantable logs each file with a tamper-evident hash, has every finding confirmed by a second, independent look, finds the day you first gave notice, quotes the exact law that applies, counts your legal deadlines, and drafts a repair letter that cites nothing your evidence cannot back.
+            Upload photos of what is broken and screenshots of your landlord&apos;s replies. FixNotice logs each file with a tamper-evident hash, has every finding confirmed by a second, independent look, finds the day you first gave notice, quotes the exact law that applies, counts your legal deadlines, and drafts a repair letter that cites nothing your evidence cannot back.
           </p>
         </header>
         <div className="intake">
@@ -230,7 +230,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
                 </Land>
               ))}
             </ul>
-            <p className="fine">Not legal advice. Tenantable organizes your evidence and points to the law; a tenant union, legal aid office or lawyer can tell you what to do with it.</p>
+            <p className="fine">Not legal advice. FixNotice organizes your evidence and points to the law; a tenant union, legal aid office or lawyer can tell you what to do with it.</p>
             <p className="fine"><Link href="/">Or open a recorded sample case</Link></p>
           </div>
 
@@ -366,7 +366,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
             subtitle="Evidence file · CA · NYC · OR · TX"
             line="Photos and texts, filed"
             footer="Not legal advice"
-            wordmark="Tenantable"
+            wordmark="FixNotice"
             openLabel="Open the case folder"
             closeLabel="Close the folder"
             height="min(72vh, 640px)"
@@ -391,10 +391,10 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
         <div className="study-inner">
           <div className="intake">
             <div className="intake-copy">
-              <p className="kicker">What Tenantable does</p>
+              <p className="kicker">What FixNotice does</p>
               <h2 id="intake-h">Evidence a landlord, an inspector or a court will take seriously.</h2>
               <p className="lede">
-                Upload photos of what is broken and screenshots of your landlord&apos;s replies. Tenantable logs each file with a tamper-evident hash, has every finding confirmed by a second, independent look, finds the day you first gave notice, quotes the exact law that applies, counts your legal deadlines, and drafts a repair letter that cites nothing your evidence cannot back.
+                Upload photos of what is broken and screenshots of your landlord&apos;s replies. FixNotice logs each file with a tamper-evident hash, has every finding confirmed by a second, independent look, finds the day you first gave notice, quotes the exact law that applies, counts your legal deadlines, and drafts a repair letter that cites nothing your evidence cannot back.
               </p>
               <ul className="promises">
                 {PROMISES.map(({ tone, Icon, title, text }, i) => (
@@ -404,7 +404,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
                   </Land>
                 ))}
               </ul>
-              <p className="fine">Not legal advice. Tenantable organizes your evidence and points to the law; a tenant union, legal aid office or lawyer can tell you what to do with it.</p>
+              <p className="fine">Not legal advice. FixNotice organizes your evidence and points to the law; a tenant union, legal aid office or lawyer can tell you what to do with it.</p>
             </div>
 
             <Land i={1} className="folder" as="div">

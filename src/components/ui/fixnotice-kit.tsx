@@ -1,5 +1,5 @@
 "use client";
-/* Tenantable kit, adapted from Corbel's motion vocabulary: things arrive fast and settle long,
+/* FixNotice kit, adapted from Corbel's motion vocabulary: things arrive fast and settle long,
    figures count to their value, a pill travels between tabs, a segmented control slides its thumb. */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
@@ -8,7 +8,7 @@ export const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
 const BACK: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** The Tenantable mark: a T whose stem carries a lit keyhole. Rounded tile, ink to teal. */
+/** The FixNotice mark: a T whose stem carries a lit keyhole. Rounded tile, ink to teal. */
 export function Logo({ className = "" }: { className?: string }) {
   const id = useId().replace(/:/g, "");
   return (
@@ -21,10 +21,11 @@ export function Logo({ className = "" }: { className?: string }) {
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9.5" fill={`url(#${id}g)`} />
-      <path d="M8.6 10.6h14.8" stroke="#f3f7f8" strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M16 10.6v12.6" stroke="#f3f7f8" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="16" cy="17.4" r="3.3" fill="#b9f5c6" />
-      <circle cx="16" cy="17.4" r="1.15" fill="#0a2414" />
+      <path d="M11 9.8h11" stroke="#f3f7f8" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M11 9.8v12.4" stroke="#f3f7f8" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M11 16.2h7.2" stroke="#f3f7f8" strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="11" cy="19.4" r="2.5" fill="#b9f5c6" />
+      <circle cx="11" cy="19.4" r="0.9" fill="#0a2414" />
     </svg>
   );
 }

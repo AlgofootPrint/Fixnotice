@@ -6,7 +6,7 @@ import { daysBetween } from "@/lib/clocks";
 import { CONDITION_LABEL, PACKS, PROVISIONS } from "@/lib/packs";
 import type { CaseResult, Finding, Message, ThreadFact } from "@/lib/types";
 import { Check, longDate, shortStamp, Sticker } from "./Bits";
-import { Count, EXPO, PillTabs } from "./ui/tenantable-kit";
+import { Count, EXPO, PillTabs } from "./ui/fixnotice-kit";
 
 const prov = (id: string) => PROVISIONS.find((p) => p.id === id)!;
 const KIND_LABEL: Record<ThreadFact["kind"], string> = { notice: "Notice to landlord", promise: "Landlord promise", refusal: "Landlord refusal", blame: "Landlord blames tenant", entry: "Entry request", other: "Noted" };

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { CaseApp } from "@/components/CaseApp";
 import { Chrome, Footer } from "@/components/Chrome";
-import { Mesh } from "@/components/ui/tenantable-kit";
+import { Mesh } from "@/components/ui/fixnotice-kit";
 
-export const metadata: Metadata = { title: "Build your own case file · Tenantable" };
+export const metadata: Metadata = { title: "Build your own case file · FixNotice" };
 
 export default function BuildPage() {
   return (

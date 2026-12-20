@@ -1,6 +1,6 @@
 import { CaseApp } from "@/components/CaseApp";
 import { Chrome, Footer } from "@/components/Chrome";
-import { Mesh } from "@/components/ui/tenantable-kit";
+import { Mesh } from "@/components/ui/fixnotice-kit";
 
 export default function Home() {
   return (

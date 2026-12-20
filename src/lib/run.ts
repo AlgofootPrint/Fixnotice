@@ -48,7 +48,7 @@ export async function loadSampleInput(id: string, root = process.cwd()): Promise
 
 export async function loadRecording(id: string, root = process.cwd()): Promise<Recording | null> {
   try {
-    const dir = process.env.TENANTABLE_RECORDINGS_DIR ?? path.join(root, "data", "recordings");
+    const dir = process.env.FIXNOTICE_RECORDINGS_DIR ?? path.join(root, "data", "recordings");
     return JSON.parse(await readFile(path.join(dir, `${id}.recording.json`), "utf8")) as Recording;
   } catch {
     return null;

@@ -1,8 +1,8 @@
-# Tenantable
+# FixNotice
 
 **Your photos and texts, filed as a repair case.**
 
-A renter with a leak, mold, mice or no heat usually already has the evidence: photos on their phone and a text thread where they asked for repairs. What they lack is that evidence in a form a landlord, a housing inspector or a court will take seriously. Tenantable builds that form in about ten seconds:
+A renter with a leak, mold, mice or no heat usually already has the evidence: photos on their phone and a text thread where they asked for repairs. What they lack is that evidence in a form a landlord, a housing inspector or a court will take seriously. FixNotice builds that form in about ten seconds:
 
 - **An evidence log.** Each original file gets a SHA-256 fingerprint, computed in the browser before anything is resized or sent, and the source of each date is labelled.
 - **Findings seen twice.** Every problem Nexus vision finds in a photo is checked by a second, independent call. When the two disagree, the finding is held back for the tenant to review and kept out of the letter.
@@ -19,9 +19,9 @@ A renter with a leak, mold, mice or no heat usually already has the evidence: ph
 - **A repair letter that cites nothing it cannot back.** A code checker reads every sentence. Any citation, exhibit, date or quotation that is not in the case is removed, and the tenant sees what was removed.
 - **A printable case file** (print to PDF), with next steps and where to file a complaint.
 
-Not legal advice. Tenantable organizes evidence and quotes the law. A tenant union, legal aid office or lawyer can tell you what to do with it.
+Not legal advice. FixNotice organizes evidence and quotes the law. A tenant union, legal aid office or lawyer can tell you what to do with it.
 
-![Tenantable home: the green case folder](docs/screenshots/home.png)
+![FixNotice home: the green case folder](docs/screenshots/home.png)
 
 ![The folder open, with four exhibit prints laid out](docs/screenshots/folder-open.png)
 
@@ -135,7 +135,7 @@ scripts/build-law.ts  builds data/law/*.json from the statute sources (CA, NYC, 
 src/components/CaseApp.tsx   home (folder + samples), Build your own page, running view
 src/components/CaseFile.tsx  the case file: cover, deadlines, problems, messages, letter, ledger
 src/components/ui/frosted-folder-lookbook.tsx  the opening folder on the home page
-src/components/ui/tenantable-kit.tsx           shared motion pieces, logo mark, mesh background
+src/components/ui/fixnotice-kit.tsx           shared motion pieces, logo mark, mesh background
 ```
 
 ## Credits and build disclosure

@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House } from "lucide-react";
-import { Logo } from "./ui/tenantable-kit";
+import { Logo } from "./ui/fixnotice-kit";
 
 /** The home route keeps its state (a finished case file, a running case) while the URL stays "/",
     so a link to "/" does nothing on its own. This event asks the page to return to its start. */
-export const HOME_EVENT = "tenantable:home";
+export const HOME_EVENT = "fixnotice:home";
 
 export function Chrome({ current }: { current: "case" | "build" | "judges" }) {
   const pathname = usePathname();
@@ -20,9 +20,9 @@ export function Chrome({ current }: { current: "case" | "build" | "judges" }) {
   return (
     <header className="chrome no-print">
       <a className="skip" href="#main">Skip to content</a>
-      <Link href="/" className="wordmark" aria-label="Tenantable: home" onClick={onHome}>
+      <Link href="/" className="wordmark" aria-label="FixNotice: home" onClick={onHome}>
         <Logo />
-        Tenantable
+        FixNotice
       </Link>
       <nav aria-label="Main">
         <Link href="/" className="nav-home" aria-label="Home" title="Home" aria-current={current === "case" ? "page" : undefined} onClick={onHome}>
@@ -40,7 +40,7 @@ export function Footer() {
   return (
     <footer className="footer no-print">
       <p>
-        Tenantable is not a law firm and this is not legal advice. Statute text: California Civil Code and Health &amp; Safety Code, New York Real Property Law, and the NYC Housing Maintenance Code, retrieved December 19, 2026; check the current text before relying on it.
+        FixNotice is not a law firm and this is not legal advice. Statute text: California Civil Code and Health &amp; Safety Code, New York Real Property Law, and the NYC Housing Maintenance Code, retrieved December 19, 2026; check the current text before relying on it.
       </p>
       <p>
         Sample cases are fictional; their photos are open-licence images from Wikimedia Commons or AI-generated illustrations (credits in <code>CREDITS.md</code>). Built on Fireworks Nexus.

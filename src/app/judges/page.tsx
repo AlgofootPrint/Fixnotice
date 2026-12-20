@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Chrome, Footer } from "@/components/Chrome";
-import { Mesh } from "@/components/ui/tenantable-kit";
+import { Mesh } from "@/components/ui/fixnotice-kit";
 import { JudgeLab } from "@/components/JudgeLab";
 import { PROVISIONS } from "@/lib/packs";
 import { DRILLS } from "@/lib/replay";
@@ -10,7 +10,7 @@ import nyc from "../../../data/results/nyc.result.json";
 import pdx from "../../../data/results/pdx.result.json";
 import hou from "../../../data/results/hou.result.json";
 
-export const metadata: Metadata = { title: "How Tenantable works" };
+export const metadata: Metadata = { title: "How FixNotice works" };
 
 const STEPS = [
   ["Look", "Nexus vision, one call per image, in parallel", "Classifies each image; lists only problems that are visible, or transcribes a message screenshot word for word."],
@@ -51,7 +51,7 @@ export default function Judges() {
           <p className="kicker">How it works</p>
           <h1>Models look and write. Code decides what counts.</h1>
           <p className="lede">
-            A renter with a leak, mold or no heat usually has the evidence already: photos on their phone and a text thread where they asked for repairs. What they do not have is that evidence in a form a landlord, an inspector or a housing court will take seriously. Tenantable builds that form, and every step that could be wrong is either checked by a second, independent call or done in code.
+            A renter with a leak, mold or no heat usually has the evidence already: photos on their phone and a text thread where they asked for repairs. What they do not have is that evidence in a form a landlord, an inspector or a housing court will take seriously. FixNotice builds that form, and every step that could be wrong is either checked by a second, independent call or done in code.
           </p>
         </header>
 
