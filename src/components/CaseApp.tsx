@@ -67,6 +67,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
   const [ledger, setLedger] = useState<LedgerEntry[]>([]);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [result, setResult] = useState<CaseResult | null>(null);
+  const [sampleRun, setSampleRun] = useState(false);
   const [images, setImages] = useState<Record<string, string>>({});
   const [thumbs, setThumbs] = useState<{ id: string; src: string }[]>([]);
   const [folderOpen, setFolderOpen] = useState(false);
@@ -170,12 +171,14 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
   }
 
   function runSample(id: string) {
+    setSampleRun(true);
     const s = SAMPLES.find((x) => x.id === id)!;
     const imgs = Object.fromEntries(s.files.map((f, i) => [`E${i + 1}`, `/samples/${s.id}/${f.file}`]));
     run({ source: "sample", sample: id, mode, drill: drill || undefined }, imgs, Object.entries(imgs).map(([id, src]) => ({ id, src })));
   }
 
   function runOwn() {
+    setSampleRun(false);
     if (!files.length) return setError("Add at least one photo or screenshot first.");
     const heatLog = heat.filter((h) => h.at && h.indoorF).map((h) => ({ at: h.at, indoorF: Number(h.indoorF) }));
     const asOf = localStamp(new Date()).slice(0, 10);
@@ -193,7 +196,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
             Start another case
           </button>
         </div>
-        <CaseFile result={result} images={images} />
+        <CaseFile result={result} images={images} sample={sampleRun} />
       </div>
     );
   }

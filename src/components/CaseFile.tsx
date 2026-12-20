@@ -32,8 +32,10 @@ function Highlight({ text, quotes }: { text: string; quotes: { q: string; kind: 
   return <>{out}</>;
 }
 
-export function CaseFile({ result: r, images }: { result: CaseResult; images: Record<string, string> }) {
+export function CaseFile({ result: r, images, sample = false }: { result: CaseResult; images: Record<string, string>; sample?: boolean }) {
+  // sample addresses are stored with a "(fictional)" suffix; the cover shows the address plainly and says so once, quietly, below
   const pack = PACKS[r.pack];
+  const address = r.tenant.address.replace(/\s*\(fictional\)\s*$/i, "");
   const [copied, setCopied] = useState(false);
   const findingsBy = (ids: string[]) => ids.map((id) => r.findings.find((f) => f.id === id)!).filter(Boolean);
   const disputed = r.findings.filter((f) => f.agreement === "disputed");
@@ -76,7 +78,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
   };
 
   const letterText = r.letter
-    ? [r.tenant.name, r.tenant.address, "", longDate(r.asOf), "", `To: ${r.landlord.name || "Landlord"}`, `Re: ${r.letter.subject}`, "", ...r.letter.paragraphs.flatMap((p) => [p, ""]), "Sincerely,", r.tenant.name, "", `Exhibits: ${r.exhibits.map((e) => `${e.id} ${e.name} (SHA-256 ${e.sha256})`).join("; ")}`].join("\n")
+    ? [r.tenant.name, address, "", longDate(r.asOf), "", `To: ${r.landlord.name || "Landlord"}`, `Re: ${r.letter.subject}`, "", ...r.letter.paragraphs.flatMap((p) => [p, ""]), "Sincerely,", r.tenant.name, "", `Exhibits: ${r.exhibits.map((e) => `${e.id} ${e.name} (SHA-256 ${e.sha256})`).join("; ")}`].join("\n")
     : "";
 
   const num = (id: string) => sections.findIndex(([s]) => s === id) + 1;
@@ -93,7 +95,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
             {r.summary.drill ? ` · drill: ${r.summary.drill}` : ""}
           </p>
         </div>
-        <h1>{r.tenant.address || "Your home"}</h1>
+        <h1>{address || "Your home"}</h1>
         <p className="parties">
           <span><small>Tenant</small> {r.tenant.name || "—"}</span>
           <span><small>Landlord</small> {r.landlord.name || "—"}</span>
@@ -122,7 +124,10 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
             <small>{held ? "not confirmed, so not in the letter" : "nothing unconfirmed"}</small>
           </motion.div>
         </dl>
-        <p className="disclaimer">Not legal advice. This file organizes your evidence and quotes the law; it does not decide your case.</p>
+        <p className="disclaimer">
+          Not legal advice. This file organizes your evidence and quotes the law; it does not decide your case.
+          {sample && " Sample case: the names, address and messages are fictional; the photos are open-licence images from Wikimedia Commons."}
+        </p>
       </motion.header>
 
       <nav className="tabs no-print" aria-label="Case file sections">
@@ -276,7 +281,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
               <p className="from">
                 {r.tenant.name}
                 <br />
-                {r.tenant.address}
+                {address}
               </p>
               <p>{longDate(r.asOf)}</p>
               <p>To: {r.landlord.name || "Landlord"}</p>
