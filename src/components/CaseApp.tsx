@@ -363,7 +363,7 @@ export function CaseApp({ variant = "home" }: { variant?: "home" | "own" }) {
           <FrostedFolderLookbook
             sheets={HERO_SHEETS}
             title="Repair case"
-            subtitle="Evidence file · CA & NYC"
+            subtitle="Evidence file · CA · NYC · OR · TX"
             line="Photos and texts, filed"
             footer="Not legal advice"
             wordmark="Tenantable"
