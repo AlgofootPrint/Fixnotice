@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Chrome, Footer } from "@/components/Chrome";
 import { Mesh } from "@/components/ui/tenantable-kit";
+import { JudgeLab } from "@/components/JudgeLab";
 import { PROVISIONS } from "@/lib/packs";
 import { DRILLS } from "@/lib/replay";
 import type { CaseResult } from "@/lib/types";
@@ -53,6 +54,14 @@ export default function Judges() {
             A renter with a leak, mold or no heat usually has the evidence already: photos on their phone and a text thread where they asked for repairs. What they do not have is that evidence in a form a landlord, an inspector or a housing court will take seriously. Tenantable builds that form, and every step that could be wrong is either checked by a second, independent call or done in code.
           </p>
         </header>
+
+        <section className="sheet" id="try">
+          <h2>Try it yourself</h2>
+          <p className="sub">
+            No screenshots of your own? Drop in a photo of mold, a leak, a broken window or pests, or click an example exhibit, and run it through the live pipeline on Fireworks Nexus. Nothing to install and no key needed. The case file below the run is the same one a tenant gets: two looks at every finding, law quoted from the curated list for the state you pick, deadlines in code, and a checked letter. Runs take about ten seconds.
+          </p>
+          <JudgeLab />
+        </section>
 
         <section className="sheet">
           <h2>The pipeline</h2>
