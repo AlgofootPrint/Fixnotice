@@ -1,13 +1,17 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { CalendarClock, Clock, Cpu, FileText, Fingerprint, Inbox, ListChecks, MessageSquare, Scale, Thermometer, Wrench } from "lucide-react";
 import { daysBetween } from "@/lib/clocks";
 import { CONDITION_LABEL, PACKS, PROVISIONS } from "@/lib/packs";
 import type { CaseResult, Finding, Message, ThreadFact } from "@/lib/types";
 import { Check, longDate, shortStamp, Sticker } from "./Bits";
+import { Count, EXPO, PillTabs } from "./ui/tenantable-kit";
 
 const prov = (id: string) => PROVISIONS.find((p) => p.id === id)!;
 const KIND_LABEL: Record<ThreadFact["kind"], string> = { notice: "Notice to landlord", promise: "Landlord promise", refusal: "Landlord refusal", blame: "Landlord blames tenant", entry: "Entry request", other: "Noted" };
 const WHERE_LABEL: Record<string, string> = { look: "First look", verify: "Second look", dates: "Date check", thread: "Thread reading", law: "Law matching", letter: "Letter checker" };
+const SECTION_ICON: Record<string, typeof Clock> = { deadlines: Clock, problems: Scale, thread: MessageSquare, heat: Thermometer, letter: FileText, held: Inbox, evidence: Fingerprint, next: ListChecks, nexus: Cpu };
 
 function Highlight({ text, quotes }: { text: string; quotes: { q: string; kind: ThreadFact["kind"] }[] }) {
   const spans: { start: number; end: number; kind: string }[] = [];
@@ -38,6 +42,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
   const heatFails = r.heat.filter((h) => h.verdict === "below_minimum").length;
   const cost = r.summary.recordedLive?.costUsd ?? r.ledger.reduce((a, e) => a + (e.costUsd ?? 0), 0);
   const held = disputed.length + r.rejected.filter((x) => x.where !== "verify" && x.where !== "letter").length;
+  const agreed = r.findings.filter((f) => f.agreement === "agreed").length;
   const sections = [
     ["deadlines", "Deadlines"],
     ["problems", "Problems & law"],
@@ -50,14 +55,35 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
     ["nexus", "How it was built"],
   ] as const;
 
+  const [active, setActive] = useState<string>("deadlines");
+  useEffect(() => {
+    const onScroll = () => {
+      let cur: string = sections[0][0];
+      for (const [id] of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 150) cur = id;
+      }
+      setActive(cur);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const goTo = (id: string) => {
+    setActive(id);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const letterText = r.letter
     ? [r.tenant.name, r.tenant.address, "", longDate(r.asOf), "", `To: ${r.landlord.name || "Landlord"}`, `Re: ${r.letter.subject}`, "", ...r.letter.paragraphs.flatMap((p) => [p, ""]), "Sincerely,", r.tenant.name, "", `Exhibits: ${r.exhibits.map((e) => `${e.id} ${e.name} (SHA-256 ${e.sha256})`).join("; ")}`].join("\n")
     : "";
 
   const num = (id: string) => sections.findIndex(([s]) => s === id) + 1;
+
   return (
     <article className="casefile">
-      <header className="cover">
+      <motion.header className="cover" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EXPO }}>
         <div className="cover-top">
           <p className="kicker">Repair case file · {pack.name}</p>
           <p className="stamp-box">
@@ -73,38 +99,40 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
           <span><small>Landlord</small> {r.landlord.name || "—"}</span>
         </p>
         <dl className="facts">
-          <div>
-            <dt>Problems confirmed</dt>
-            <dd>{r.issues.length}</dd>
-            <small>{r.findings.filter((f) => f.agreement === "agreed").length} of {r.findings.length} findings seen twice</small>
-          </div>
-          <div>
-            <dt>First written notice</dt>
-            <dd>{r.firstNotice ? longDate(r.firstNotice.date).replace(/, \d{4}$/, "") : "None yet"}</dd>
+          <motion.div className="fact-tile cb-tile" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EXPO, delay: 0.12 }}>
+            <span className="ft-top"><dt>Problems confirmed</dt><span className="ft-ico"><Wrench size={17} strokeWidth={2} aria-hidden="true" /></span></span>
+            <dd><Count value={r.issues.length} format={(n) => String(Math.round(n))} duration={1.1} delay={0.35} /></dd>
+            <small>{agreed} of {r.findings.length} findings seen twice</small>
+          </motion.div>
+          <motion.div className="fact-tile cb-tile t-mint" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EXPO, delay: 0.2 }}>
+            <span className="ft-top"><dt>First written notice</dt><span className="ft-ico"><CalendarClock size={17} strokeWidth={2} aria-hidden="true" /></span></span>
+            <dd className="date">{r.firstNotice ? longDate(r.firstNotice.date).replace(/, \d{4}$/, "") : "None yet"}</dd>
             <small>{sinceNotice !== null ? `${sinceNotice} days ago · message ${r.firstNotice!.messageId}` : "Send the letter to start the clocks"}</small>
-          </div>
+          </motion.div>
           {r.heat.length > 0 && (
-            <div>
-              <dt>Heat readings below the legal minimum</dt>
-              <dd>{heatFails}<span className="of">/{r.heat.length}</span></dd>
+            <motion.div className="fact-tile cb-tile t-lemon" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EXPO, delay: 0.28 }}>
+              <span className="ft-top"><dt>Heat readings below the legal minimum</dt><span className="ft-ico"><Thermometer size={17} strokeWidth={2} aria-hidden="true" /></span></span>
+              <dd><Count value={heatFails} format={(n) => String(Math.round(n))} duration={1.1} delay={0.45} /><span className="of">/{r.heat.length}</span></dd>
               <small>checked hour by hour against outdoor temperature</small>
-            </div>
+            </motion.div>
           )}
-          <div>
-            <dt>Held back for you</dt>
-            <dd>{held}</dd>
+          <motion.div className="fact-tile cb-tile t-coral" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EXPO, delay: 0.36 }}>
+            <span className="ft-top"><dt>Held back for you</dt><span className="ft-ico"><Inbox size={17} strokeWidth={2} aria-hidden="true" /></span></span>
+            <dd><Count value={held} format={(n) => String(Math.round(n))} duration={1.1} delay={0.55} /></dd>
             <small>{held ? "not confirmed, so not in the letter" : "nothing unconfirmed"}</small>
-          </div>
+          </motion.div>
         </dl>
         <p className="disclaimer">Not legal advice. This file organizes your evidence and quotes the law; it does not decide your case.</p>
-      </header>
+      </motion.header>
 
       <nav className="tabs no-print" aria-label="Case file sections">
-        {sections.map(([id, label]) => (
-          <a key={id} href={`#${id}`}>
-            {label}
-          </a>
-        ))}
+        <PillTabs
+          variant="ink"
+          label="Case file sections"
+          value={active}
+          onSelect={goTo}
+          items={sections.map(([id, label]) => ({ id, label }))}
+        />
       </nav>
 
       {r.warnings.length > 0 && (
@@ -116,7 +144,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
       )}
 
       <section id="deadlines" className="sheet">
-        <h2><span className="num">{num("deadlines")}</span>Deadlines</h2>
+        <SheetHead id="deadlines" num={num("deadlines")} label="Deadlines" />
         <p className="sub">Counted in code from the date of your first written notice{noticeMsg ? ` (${noticeMsg.stamp}, message ${noticeMsg.id})` : ""}. Each comes with the words of the law it applies.</p>
         <div className="clocks">
           {r.clocks.map((c) => {
@@ -129,7 +157,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
                 </div>
                 {c.start && c.end && (
                   <div className="track" aria-hidden>
-                    <span className="fill" style={{ width: `${pct}%` }} />
+                    <motion.span className="fill" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 1.1, ease: EXPO, delay: 0.3 }} />
                     <span className="today" style={{ left: `${pct}%` }} />
                     <span className="t0">{shortStamp(c.start)}</span>
                     <span className="t1">{shortStamp(c.end)}</span>
@@ -152,7 +180,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
       </section>
 
       <section id="problems" className="sheet">
-        <h2><span className="num">{num("problems")}</span>Problems and the law</h2>
+        <SheetHead id="problems" num={num("problems")} label="Problems and the law" />
         <p className="sub">Only problems an independent second look confirmed. Each citation is a curated provision, quoted exactly from the statute; Nexus chose which ones fit, from that problem&apos;s list only.</p>
         {r.issues.length === 0 && <p className="empty">No confirmed problems yet.</p>}
         {r.issues.map((i) => (
@@ -163,7 +191,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
               {findingsBy(i.findingIds).map((f) => (
                 <FindingCard key={f.id} f={f} src={images[f.fileId]} />
               ))}
-              {i.heatLog && <p className="heatref">Evidence: your heat log, {heatFails} reading{heatFails === 1 ? "" : "s"} below the minimum (section 4).</p>}
+              {i.heatLog && <p className="heatref">Evidence: your heat log, {heatFails} reading{heatFails === 1 ? "" : "s"} below the minimum (section {num("heat")}).</p>}
             </div>
             <div className="issue-law">
               {i.provisions.map((p) => {
@@ -184,7 +212,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
 
       {r.messages.length > 0 && (
         <section id="thread" className="sheet">
-          <h2><span className="num">{num("thread")}</span>Messages with your landlord</h2>
+          <SheetHead id="thread" num={num("thread")} label="Messages with your landlord" />
           <p className="sub">Transcribed from your screenshots. Dates come from the on-screen stamps, resolved in code, and a separate read of each screenshot must see the same stamp before a date can start a deadline.</p>
           <ol className="thread">
             {r.messages.map((m) => (
@@ -196,7 +224,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
 
       {r.heat.length > 0 && (
         <section id="heat" className="sheet">
-          <h2><span className="num">{num("heat")}</span>Heat log</h2>
+          <SheetHead id="heat" num={num("heat")} label="Heat log" />
           <p className="sub">
             Each reading checked against N.Y.C. Admin. Code § 27-2029: 68°F from 6 a.m. to 10 p.m. when it is below 55°F outside; 62°F from 10 p.m. to 6 a.m. at any outdoor temperature. Outdoor temperatures: {r.weather ? `${r.weather.source}, ${r.weather.place}` : "unavailable"}.
           </p>
@@ -240,7 +268,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
       )}
 
       <section id="letter" className="sheet">
-        <h2><span className="num">{num("letter")}</span>Repair letter</h2>
+        <SheetHead id="letter" num={num("letter")} label="Repair letter" />
         <p className="sub">Drafted by Nexus from the facts above, then checked sentence by sentence: any citation, exhibit, date or quotation that is not in this case is removed and listed below. Read it, edit it, and send it in writing (keep a copy).</p>
         {r.letter ? (
           <>
@@ -261,10 +289,10 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
               <p className="encl">Enclosed: Exhibits {r.exhibits.map((e) => e.id).join(", ")} (see evidence log for SHA-256 fingerprints){r.heat.length ? " and heat log" : ""}.</p>
             </div>
             <div className="letter-actions no-print">
-              <button type="button" className="btn" onClick={() => navigator.clipboard.writeText(letterText).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); })}>
+              <button type="button" className="cb-btn" onClick={() => navigator.clipboard.writeText(letterText).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); })}>
                 {copied ? "Copied" : "Copy letter text"}
               </button>
-              <button type="button" className="btn primary" onClick={() => window.print()}>
+              <button type="button" className="cb-btn cb-btn-ink" onClick={() => window.print()}>
                 Print or save the case file as PDF
               </button>
             </div>
@@ -283,7 +311,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
       </section>
 
       <section id="held" className="sheet">
-        <h2><span className="num">{num("held")}</span>Held for you</h2>
+        <SheetHead id="held" num={num("held")} label="Held for you" />
         <p className="sub">What the checks would not let through on their own. Nothing here is in the letter; look at each one yourself.</p>
         {disputed.length === 0 && r.rejected.length === 0 && <p className="empty">Nothing was held back in this case.</p>}
         {disputed.map((f) => (
@@ -312,7 +340,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
       </section>
 
       <section id="evidence" className="sheet">
-        <h2><span className="num">{num("evidence")}</span>Evidence log</h2>
+        <SheetHead id="evidence" num={num("evidence")} label="Evidence log" />
         <p className="sub">The SHA-256 fingerprint of each original file, computed before anything was resized or sent. If a file is ever questioned, the same file will produce the same fingerprint; any edit changes it.</p>
         <table className="evidence">
           <thead>
@@ -347,7 +375,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
       </section>
 
       <section id="next" className="sheet">
-        <h2><span className="num">{num("next")}</span>Next steps</h2>
+        <SheetHead id="next" num={num("next")} label="Next steps" />
         <ol className="steps">
           <li><b>Send the letter in writing</b> and keep proof of the date: email, a text with the letter attached, or certified mail. A dated written notice is what starts the deadlines above.</li>
           <li><b>Ask for an inspection.</b> {pack.complaint.agency}: {pack.complaint.how} <a href={pack.complaint.url} target="_blank" rel="noreferrer">{pack.complaint.url.replace(/^https?:\/\//, "")}</a></li>
@@ -357,7 +385,7 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
       </section>
 
       <section id="nexus" className="sheet ledger-sheet">
-        <h2><span className="num">{num("nexus")}</span>How this file was built</h2>
+        <SheetHead id="nexus" num={num("nexus")} label="How this file was built" />
         <p className="sub">
           {r.summary.calls} calls to Fireworks Nexus with <code>model: &quot;auto&quot;</code>, routed to {Object.entries(r.summary.modelsServed).map(([m, n]) => `${m} (${n})`).join(", ") || "no model"}.{" "}
           {r.summary.recordedLive ? `Recorded live in ${(r.summary.recordedLive.wallMs / 1000).toFixed(1)} s` : `${(r.summary.wallMs / 1000).toFixed(1)} s`}
@@ -391,6 +419,16 @@ export function CaseFile({ result: r, images }: { result: CaseResult; images: Re
         </div>
       </section>
     </article>
+  );
+}
+
+function SheetHead({ id, label }: { id: string; num?: number; label: string }) {
+  const Icon = SECTION_ICON[id] ?? FileText;
+  return (
+    <h2>
+      <span className="s-ico"><Icon size={18} strokeWidth={2} aria-hidden="true" /></span>
+      {label}
+    </h2>
   );
 }
 

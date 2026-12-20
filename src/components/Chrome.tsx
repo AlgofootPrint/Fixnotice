@@ -1,18 +1,35 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { House } from "lucide-react";
+import { Logo } from "./ui/tenantable-kit";
 
-export function Chrome({ current }: { current: "case" | "judges" }) {
+/** The home route keeps its state (a finished case file, a running case) while the URL stays "/",
+    so a link to "/" does nothing on its own. This event asks the page to return to its start. */
+export const HOME_EVENT = "tenantable:home";
+
+export function Chrome({ current }: { current: "case" | "build" | "judges" }) {
+  const pathname = usePathname();
+  const onHome = (e: React.MouseEvent) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent(HOME_EVENT));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
   return (
     <header className="chrome no-print">
       <a className="skip" href="#main">Skip to content</a>
-      <Link href="/" className="wordmark" aria-label="Tenantable home">
-        <svg viewBox="0 0 28 22" aria-hidden>
-          <path d="M1.5 4.5h8l2.2 2.5h14.8v13.5H1.5z" fill="var(--manila)" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M6 12.5l3.2 3 6.8-6.5" fill="none" stroke="var(--red)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+      <Link href="/" className="wordmark" aria-label="Tenantable: home" onClick={onHome}>
+        <Logo />
         Tenantable
       </Link>
       <nav aria-label="Main">
-        <Link href="/" aria-current={current === "case" ? "page" : undefined}>Build a case</Link>
+        <Link href="/" className="nav-home" aria-label="Home" title="Home" aria-current={current === "case" ? "page" : undefined} onClick={onHome}>
+          <House size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span className="max-sm:sr-only">Home</span>
+        </Link>
+        <Link href="/build" aria-current={current === "build" ? "page" : undefined}>Build your own</Link>
         <Link href="/judges" aria-current={current === "judges" ? "page" : undefined}>How it works</Link>
       </nav>
     </header>

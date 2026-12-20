@@ -19,6 +19,12 @@ A renter with a leak, mold, mice or no heat usually already has the evidence: ph
 
 Not legal advice. Tenantable organizes evidence and quotes the law. A tenant union, legal aid office or lawyer can tell you what to do with it.
 
+![Tenantable home: the green case folder](docs/screenshots/home.png)
+
+![The folder open, with four exhibit prints laid out](docs/screenshots/folder-open.png)
+
+![The Los Angeles case file](docs/screenshots/case-file.png)
+
 ## Try it
 
 ```bash
@@ -26,12 +32,16 @@ npm install
 npm run dev            # http://localhost:3000
 ```
 
+Three pages: **Home** (`/`) with the folder and the two recorded samples, **Build your own** (`/build`) for your own photos and screenshots, and **How it works** (`/judges`).
+
 **Open a sample case** replays a recorded live run, so no key is needed and the result is the same every time. There are two samples:
 
 - **Los Angeles:** leak, mold, broken window and mice; seven images.
 - **New York City:** no heat, mold and peeling paint; a 7-reading heat log and three images.
 
 To run live, put a Fireworks API key in `.env` (see `.env.example`), or paste one into the page; a pasted key is sent with that request only and never stored. **Build your own** takes up to 12 photos and screenshots.
+
+![Build your own](docs/screenshots/build-your-own.png)
 
 ```bash
 npm run live -- la     # build a sample case live on Nexus and record it
@@ -91,7 +101,7 @@ The two samples, recorded live (`data/results/`):
 
 ## Limits
 
-- **Two jurisdictions:** California statewide law and New York City. The statute text in `data/law/` was retrieved on December 19, 2026, and the source of each section is recorded. Laws change.
+- **Two jurisdictions today:** California statewide law and New York City. More states are coming soon: a state joins only after its statutes are checked word for word. The statute text in `data/law/` was retrieved on December 19, 2026, and the source of each section is recorded. Laws change.
 - **Vision can be wrong.** That is why every finding needs a second look, and why disagreements are shown to the tenant rather than settled by a model.
 - **A hash proves a file is unchanged since it was hashed.** It does not prove when the photo was taken, so each date is labelled with its source.
 - **Heat checks use a city-level weather point** for New York City, never the tenant's address.
@@ -111,6 +121,10 @@ src/lib/letter.ts     the letter checker
 src/lib/nexus.ts      Nexus client: retries, JSON-mode fallback, reasoning recovery, ledger
 src/lib/replay.ts     record/replay and failure drills
 scripts/build-law.ts  builds data/law/*.json from the statute sources
+src/components/CaseApp.tsx   home (folder + samples), Build your own page, running view
+src/components/CaseFile.tsx  the case file: cover, deadlines, problems, messages, letter, ledger
+src/components/ui/frosted-folder-lookbook.tsx  the opening folder on the home page
+src/components/ui/tenantable-kit.tsx           shared motion pieces, logo mark, mesh background
 ```
 
 ## Credits and build disclosure
@@ -118,8 +132,8 @@ scripts/build-law.ts  builds data/law/*.json from the statute sources
 - Built during the Fireworks Ultra-fast Buildathon (Dec 14–20, 2026). All code in this repository was written during the build week.
 - Sample photos are open-licence images from Wikimedia Commons, and the sample message screenshots are fictional; see [CREDITS.md](CREDITS.md).
 - Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
-- Libraries: Next.js and React (MIT), exifr (MIT), unpdf (MIT), Vitest (MIT).
-- Fonts: Newsreader, Public Sans and IBM Plex Mono (OFL), via `next/font`.
+- Libraries: Next.js and React (MIT), exifr (MIT), unpdf (MIT), Vitest (MIT), Tailwind CSS (MIT), motion (MIT), lucide-react (ISC).
+- Fonts: Urbanist, Newsreader and JetBrains Mono (OFL), via `next/font`.
 - The app's model calls run on Fireworks Nexus (Nexus Auto). The project was developed with an AI coding agent connected through Nexus, as the buildathon requires; design decisions, evaluation and the submission are the author's.
 
 MIT licence.

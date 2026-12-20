@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Chrome, Footer } from "@/components/Chrome";
+import { Mesh } from "@/components/ui/tenantable-kit";
 import { PROVISIONS } from "@/lib/packs";
 import { DRILLS } from "@/lib/replay";
 import type { CaseResult } from "@/lib/types";
@@ -103,6 +104,7 @@ export default function Judges() {
           </ul>
         </section>
       </main>
+      <Mesh />
       <Footer />
     </>
   );
