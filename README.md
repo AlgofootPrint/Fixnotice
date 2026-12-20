@@ -29,7 +29,7 @@ Not legal advice. Fixnotice organizes evidence and quotes the law. A tenant unio
 
 ## Try it
 
-Live at **https://tryfixnotice.vercel.app** (Vercel; `fixnotice.vercel.app` was already taken). Or run it locally:
+Live at **https://tryfixnotice.vercel.app** · Code: **https://github.com/AlgofootPrint/Fixnotice**. Or run it locally:
 
 ```bash
 npm install
