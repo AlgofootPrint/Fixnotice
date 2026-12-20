@@ -41,7 +41,7 @@ Three pages: **Home** (`/`) with the folder and the four recorded samples, **Bui
 - **Los Angeles (California):** leak, mold, broken window and mice; seven images.
 - **New York City:** no heat, mold and peeling paint; a 7-reading heat log and three images.
 - **Portland (Oregon):** peeling ceiling, mold and mice; four images.
-- **Houston (Texas):** mold, broken window and no hot water; four images.
+- **Houston (Texas):** ceiling mold and a broken window; the thread also reports no hot water, which stays a notice in the thread because no photo shows it; four images.
 
 To run live, put a Fireworks API key in `.env` (see `.env.example`), or paste one into the page; a pasted key is sent with that request only and never stored. **Build your own** takes up to 12 photos and screenshots.
 
@@ -92,7 +92,7 @@ The four samples, recorded live (`data/results/`):
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Los Angeles (CA) | 7 | 5/5 | 6 | 4 | 20 | 10.1 s | $0.008 |
 | New York City | 3 + heat log | 2/3 (1 held) | 3 | 3 | 11 | 11.6 s | $0.005 |
-| Portland (OR) | 4 | 3/3 | 5 | 3 | 13 | 8.3 s | $0.005 |
+| Portland (OR) | 4 | 3/3 | 5 | 3 | 13 | 9.0 s | $0.005 |
 | Houston (TX) | 4 | 3/3 | 5 | 2 | 12 | 8.3 s | $0.006 |
 
 `npm run verify` passes 80/80 checks:
@@ -108,6 +108,7 @@ The four samples, recorded live (`data/results/`):
 ## Limits
 
 - **Four jurisdictions today:** California statewide law, New York City, Oregon statewide and Texas statewide. More states are coming soon: a state joins only after its statutes are checked word for word. The statute text in `data/law/` was retrieved on December 19–20, 2026, and the source of each section is recorded. Laws change.
+- **Oregon has no mold-specific provision for rentals.** Interior mold on a wall or ceiling rests on the general repair duty in ORS 90.320(1)(h) and the weatherproofing duty in § 90.320(1)(a).
 - **Texas has no itemised habitability list.** Most Texas conditions rest on one standard, that the condition materially affects the physical health or safety of an ordinary tenant (§ 92.052(a)(3)(A)); repair and deduct is available only in the situations listed in § 92.0561(d)(3).
 - **Oregon has no statewide housing inspector.** Complaints go to city or county code enforcement.
 - **Vision can be wrong.** That is why every finding needs a second look, and why disagreements are shown to the tenant rather than settled by a model.

@@ -85,8 +85,8 @@ export const SAMPLES: Sample[] = [
   },
   {
     id: "hou",
-    title: "Houston: mold, broken window, no hot water",
-    blurb: "Three photos and a screenshot of the landlord thread. Notice given December 1; a promise, then blame.",
+    title: "Houston: ceiling mold, broken window",
+    blurb: "Three photos and a screenshot of the landlord thread. Notice given December 1; a promise, then blame. The thread also reports no hot water; with no photo of it, it stays a notice in the thread, not a confirmed problem.",
     pack: "tx",
     asOf: "2026-12-20",
     tenant: { name: "Darius Bell", address: "6410 Antoine Dr, Apt 14, Houston, TX 77091 (fictional)" },
