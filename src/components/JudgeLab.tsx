@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
-import { FlaskConical, ImagePlus, RotateCcw, Sparkles, Upload, X } from "lucide-react";
+import { FlaskConical, ImagePlus, MessageSquareText, RotateCcw, Sparkles, Upload, X } from "lucide-react";
 import { localStamp, prepareFile } from "@/lib/prepare";
 import { PACKS } from "@/lib/packs";
 import type { PackId } from "@/lib/law";
@@ -21,13 +21,17 @@ const STAGES: { id: Stage; label: string; who: string }[] = [
 ];
 
 /* Ready-made exhibits, so a judge with no photos of their own can still test the pipeline with one click. */
-const EXAMPLES = [
+const PHOTO_EXAMPLES = [
   { src: "/samples/pdx/e1-ceiling-peeling.jpg", label: "Peeling ceiling" },
   { src: "/samples/pdx/e2-wall-mold.jpg", label: "Moldy wall" },
   { src: "/samples/pdx/e3-mouse-droppings.jpg", label: "Droppings" },
   { src: "/samples/hou/e1-ceiling-mold.jpg", label: "Moldy ceiling" },
   { src: "/samples/hou/e2-broken-window.jpg", label: "Broken window" },
   { src: "/samples/hou/e3-water-stain.jpg", label: "Water stain" },
+];
+const CHAT_EXAMPLES = [
+  { src: "/samples/pdx/e4-messages-nov.jpg", label: "Landlord texts · Nov" },
+  { src: "/samples/hou/e4-messages-dec.jpg", label: "Landlord texts · Dec" },
 ];
 
 type Phase = "intake" | "running" | "done";
@@ -48,8 +52,9 @@ export function JudgeLab() {
   const [warnings, setWarnings] = useState<string[]>([]);
   const [result, setResult] = useState<CaseResult | null>(null);
   const [images, setImages] = useState<Record<string, string>>({});
-  const [dragging, setDragging] = useState(false);
+  const [dragging, setDragging] = useState<"photo" | "chat" | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const chatInput = useRef<HTMLInputElement>(null);
   const top = useRef<HTMLDivElement>(null);
 
   async function addFiles(list: FileList | File[] | null) {
@@ -249,19 +254,35 @@ export function JudgeLab() {
           </div>
 
           <div
-            className={`drop lab-drop${dragging ? " over" : ""}`}
-            onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
-            onDragLeave={() => setDragging(false)}
-            onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer.files); }}
+            className={`drop lab-drop${dragging === "photo" ? " over" : ""}`}
+            onDragOver={(e) => { e.preventDefault(); setDragging("photo"); }}
+            onDragLeave={() => setDragging(null)}
+            onDrop={(e) => { e.preventDefault(); setDragging(null); addFiles(e.dataTransfer.files); }}
           >
             <input ref={fileInput} type="file" accept="image/*" multiple hidden onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
             <span className="lab-drop-ico" aria-hidden="true"><ImagePlus size={22} strokeWidth={1.8} /></span>
             <span className="lab-drop-text">
-              <b>Drag photos here</b>
-              <span>Mold, a leak, a broken window, pests, peeling paint, or a screenshot of the landlord&apos;s replies. Up to {MAX_FILES} images.</span>
+              <b>Drag photos of the home here</b>
+              <span>Mold, a leak, a broken window, pests, peeling paint. Up to {MAX_FILES} images in all.</span>
             </span>
             <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
-              <Upload size={15} aria-hidden="true" /> Choose files
+              <Upload size={15} aria-hidden="true" /> Choose photos
+            </button>
+          </div>
+          <div
+            className={`drop lab-drop lab-drop-chat${dragging === "chat" ? " over" : ""}`}
+            onDragOver={(e) => { e.preventDefault(); setDragging("chat"); }}
+            onDragLeave={() => setDragging(null)}
+            onDrop={(e) => { e.preventDefault(); setDragging(null); addFiles(e.dataTransfer.files); }}
+          >
+            <input ref={chatInput} type="file" accept="image/*" multiple hidden onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
+            <span className="lab-drop-ico chat" aria-hidden="true"><MessageSquareText size={22} strokeWidth={1.8} /></span>
+            <span className="lab-drop-text">
+              <b>Drag your chat with the landlord here</b>
+              <span>Screenshots of the text thread: notices, promises, refusals, blame. Each date is re-read and must match before it can start a deadline.</span>
+            </span>
+            <button type="button" className="btn" onClick={() => chatInput.current?.click()}>
+              <Upload size={15} aria-hidden="true" /> Choose screenshots
             </button>
           </div>
           <p className="fine">
@@ -298,7 +319,7 @@ export function JudgeLab() {
         <div className="lab-examples">
           <p className="lab-examples-title"><FlaskConical size={15} aria-hidden="true" /> No photos handy? Add an example exhibit with one click</p>
           <div className="lab-example-grid">
-            {EXAMPLES.map((ex, i) => (
+            {PHOTO_EXAMPLES.map((ex, i) => (
               <motion.button
                 key={ex.src}
                 type="button"
@@ -317,8 +338,29 @@ export function JudgeLab() {
               </motion.button>
             ))}
           </div>
+          <p className="lab-examples-title lab-examples-chat"><MessageSquareText size={15} aria-hidden="true" /> Example landlord chats</p>
+          <div className="lab-example-grid lab-example-grid-chat">
+            {CHAT_EXAMPLES.map((ex, i) => (
+              <motion.button
+                key={ex.src}
+                type="button"
+                className="lab-example"
+                onClick={() => addExample(ex.src, ex.label)}
+                disabled={files.length >= MAX_FILES || !!preparing}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: i * 0.04 }}
+                aria-label={`Add the example chat: ${ex.label}`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={ex.src} alt="" loading="lazy" className="lab-example-chat-img" />
+                <span>{ex.label}</span>
+              </motion.button>
+            ))}
+          </div>
           <p className="fine">
-            Example exhibits are the AI-generated sample photos from the Portland and Houston cases. Drop in your own instead if you have them: the pipeline treats both the same.
+            Example exhibits are the AI-generated sample photos and fictional sample chats from the Portland and Houston cases. Drop in your own instead if you have them: the pipeline treats both the same.
           </p>
         </div>
       </div>

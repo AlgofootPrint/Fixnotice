@@ -58,7 +58,7 @@ export default function Judges() {
         <section className="sheet" id="try">
           <h2>Try it yourself</h2>
           <p className="sub">
-            No screenshots of your own? Drop in a photo of mold, a leak, a broken window or pests, or click an example exhibit, and run it through the live pipeline on Fireworks Nexus. Nothing to install and no key needed. The case file below the run is the same one a tenant gets: two looks at every finding, law quoted from the curated list for the state you pick, deadlines in code, and a checked letter. Runs take about ten seconds.
+            No screenshots of your own? Drop in photos of mold, a leak, a broken window or pests, and screenshots of your chat with the landlord, or click the example exhibits and example chats, then run it through the live pipeline on Fireworks Nexus. Nothing to install and no key needed. The case file below the run is the same one a tenant gets: two looks at every finding, law quoted from the curated list for the state you pick, deadlines in code, and a checked letter. Runs take about ten seconds.
           </p>
           <JudgeLab />
         </section>
