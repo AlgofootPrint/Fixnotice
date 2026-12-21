@@ -23,13 +23,23 @@ Not legal advice. Fixnotice organizes evidence and quotes the law. A tenant unio
 
 ![Fixnotice home: the green case folder](docs/screenshots/home.png)
 
+*Home: a frosted case folder. Open it and the exhibits slide out.*
+
 ![The folder open, with four exhibit prints laid out](docs/screenshots/folder-open.png)
+
+*The folder opens onto the exhibits of the Los Angeles sample; one click opens the recorded case.*
 
 ![The Los Angeles case file](docs/screenshots/case-file.png)
 
+*The case file cover for the Los Angeles sample: four confirmed problems, first written notice on November 3 (read from the landlord-thread screenshot), nothing held back. The tabs below jump to deadlines, problems and the law, messages, letter, held for you, evidence log, next steps and how it was built.*
+
 ![Problems and the law: only findings a second look confirmed, each citation a curated provision](docs/screenshots/problems-and-law.png)
 
+*Problems and the law: each problem was seen in the photo and confirmed by a second, independent call. Beside the photos sits the statute Nexus chose from that problem's curated list, quoted word for word with its pinpoint citation.*
+
 ![The repair letter, drafted by Nexus and checked sentence by sentence](docs/screenshots/letter.png)
+
+*The repair letter: Nexus drafts it from the facts above, then a code checker removes any sentence whose citation, exhibit, date or quote is not in the case. What remains points back to the evidence and the law.*
 
 ## Try it
 
