@@ -27,6 +27,10 @@ Not legal advice. Fixnotice organizes evidence and quotes the law. A tenant unio
 
 ![The Los Angeles case file](docs/screenshots/case-file.png)
 
+![Problems and the law: only findings a second look confirmed, each citation a curated provision](docs/screenshots/problems-and-law.png)
+
+![The repair letter, drafted by Nexus and checked sentence by sentence](docs/screenshots/letter.png)
+
 ## Try it
 
 Live at **https://tryfixnotice.vercel.app** · Code: **https://github.com/AlgofootPrint/Fixnotice**. Or run it locally:
@@ -38,6 +42,8 @@ npm run dev            # http://localhost:3000
 
 Three pages: **Home** (`/`) with the folder and the four recorded samples, **Build your own** (`/build`) for your own photos and screenshots, and **For judges** (`/judges`): how it works, the recorded results, the failure drills, limits, and a Try it yourself panel where you can drop in photos and run the live pipeline.
 
+![For judges: how it works, and the Try it yourself panel](docs/screenshots/how-it-works.png)
+
 **Open a sample case** replays a recorded live run, so no key is needed and the result is the same every time. There are four samples:
 
 - **Los Angeles (California):** leak, mold, broken window and mice; seven images.
@@ -47,13 +53,17 @@ Three pages: **Home** (`/`) with the folder and the four recorded samples, **Bui
 
 Los Angeles and New York City use open-licence photos from Wikimedia Commons; Portland and Houston use AI-generated illustrations. Both are labelled as such in the app and in CREDITS.md.
 
+![The four recorded sample cases](docs/screenshots/samples.png)
+
+A whole run as it prints: **[Los Angeles case file, PDF](docs/sample-la-case-file.pdf)** (14 pages: cover, deadlines, problems and the law, messages, the checked letter, evidence log with hashes, next steps and the Nexus call ledger). Every case file prints this way with the browser's Print → Save as PDF.
+
 To run live, put a Fireworks API key in `.env` (see `.env.example`), or paste one into the page; a pasted key is sent with that request only and never stored. **Build your own** takes up to 12 photos and screenshots.
 
 ![Build your own](docs/screenshots/build-your-own.png)
 
 ```bash
 npm run live -- la     # build a sample case live on Nexus and record it
-npm run verify         # keyless: replay both recordings, re-check everything, run every failure drill
+npm run verify         # keyless: replay all four recordings, re-check everything, run every failure drill
 npm test               # unit tests: statute corpus, pinpoints, clocks, heat rule, dates, letter checker
 ```
 
@@ -70,7 +80,7 @@ npm test               # unit tests: statute corpus, pinpoints, clocks, heat rul
 | Clocks and heat rule | Code | Each clock names the provision it implements; heat readings are checked against Open-Meteo hourly temperatures |
 | Letter | Nexus drafts, code checks | A sentence with a citation, exhibit, date or quote that is not in the case is removed and listed |
 
-Every call goes to Fireworks Nexus with `model: "auto"`. The recorded runs were routed to `deepseek-v4p1-flash-1214-ultrafast` and logged in a ledger that the case file shows: served model, latency, tokens and retries. Extraction calls run with `reasoning_effort: "none"`. The client handles 429s and 5xx with backoff, falls back when JSON mode is refused, and recovers when reasoning exhausts the token budget.
+Every call goes to Fireworks Nexus with `model: "auto"`. Of the 60 recorded calls, Nexus routed 59 to `deepseek-v4p1-flash-1214-ultrafast` and one New York call to `glm-5p3`; each is logged in a ledger that the case file shows: served model, latency, tokens and retries. Extraction calls run with `reasoning_effort: "none"`. The client handles 429s and 5xx with backoff, falls back when JSON mode is refused, and recovers when reasoning exhausts the token budget.
 
 ### Failure drills
 
